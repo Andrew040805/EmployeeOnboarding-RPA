@@ -1,0 +1,6 @@
+{
+  "Name": "Onboarding.Library",
+  "ProjectType": "Library",
+  "Description": "Reusable custom activities for Employee Onboarding validation and corporate credentials generation.",
+  "MainFile": "NewActivity.xaml"
+}

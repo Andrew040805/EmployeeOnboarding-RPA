@@ -1,0 +1,6 @@
+{
+  "Name": "Onboarding_Dispatcher",
+  "ProjectType": "Process",
+  "Description": "Collects onboarding requests via UiPath Form and Offer Letter PDFs (parsed with Gemini API) and pushes items to Orchestrator Queue.",
+  "MainFile": "Main.xaml"
+}

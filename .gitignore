@@ -1,0 +1,25 @@
+# UiPath local cache, build artifacts & screenshots
+**/.local/
+**/.entities/
+**/.tmh/
+**/.screenshots/
+**/Exception_Screenshots/
+**/*.nupkg
+**/project.json.bak
+
+# Runtime temp & generated employee output files
+Onboarding_Performer/Data/Temp/*
+!Onboarding_Performer/Data/Temp/.gitkeep
+Onboarding_Performer/Data/Output/*
+!Onboarding_Performer/Data/Output/.gitkeep
+
+# Microsoft Office temporary lock files
+~$*.docx
+~$*.xlsx
+*.tmp
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/

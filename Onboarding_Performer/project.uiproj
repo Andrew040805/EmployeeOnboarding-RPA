@@ -1,0 +1,6 @@
+{
+  "Name": "Onboarding_Performer",
+  "ProjectType": "Process",
+  "Description": "REFramework consumer that validates new-hire transactions, provisions Trello and Clockify accounts, generates Word/PDF onboarding docs, and updates Master HR Registry.",
+  "MainFile": "Main.xaml"
+}

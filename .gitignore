@@ -4,6 +4,7 @@
 **/.tmh/
 **/.screenshots/
 **/Exception_Screenshots/
+**/Exceptions_Screenshots/*.png
 **/*.nupkg
 **/project.json.bak
 

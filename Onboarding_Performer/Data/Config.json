@@ -1,10 +1,23 @@
 {
   "Settings": {
-    "logF_BusinessProcessName": "Framework"
+    "logF_BusinessProcessName": "EmployeeOnboarding_Performer",
+    "OrchestratorQueueName": "EmployeeOnboarding_NewHires",
+    "OrchestratorQueueFolder": "RPA_EmployeeOnboarding",
+    "GeminiApiKeyAsset": "EmployeeOnboarding_GeminiApiKey",
+    "TrelloCredsAsset": "EmployeeOnboarding_TrelloCreds",
+    "ClockifyCredsAsset": "EmployeeOnboarding_ClockifyCreds",
+    "TrelloBoardUrl": "https://trello.com/b/REPLACE_WITH_BOARD_ID/it-onboarding",
+    "ClockifyTeamUrl": "https://app.clockify.me/teams",
+    "TemplatesFolderPath": "..\\Templates",
+    "MasterHrExcelPath": "..\\Templates\\Master_HR_Registry.xlsx",
+    "OutputRootFolder": "Data\\Output\\Employees",
+    "GeminiModel": "gemini-2.5-flash"
   },
   "Constants": {
     "MaxRetryNumber": 0,
-    "MaxConsecutiveSystemExceptions": 0,
+    "MaxConsecutiveSystemExceptions": 3,
+    "ProbationDays": 90,
+    "StandardDepartments": "Engineering,QA,HR,Sales",
     "ExScreenshotsFolderPath": "Exceptions_Screenshots",
     "LogMessage_GetTransactionData": "Processing Transaction Number: ",
     "LogMessage_GetTransactionDataError": "Error getting transaction data for Transaction Number: ",

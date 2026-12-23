@@ -6,7 +6,7 @@
     "GeminiApiKeyAsset": "EmployeeOnboarding_GeminiApiKey",
     "TrelloCredsAsset": "EmployeeOnboarding_TrelloCreds",
     "ClockifyCredsAsset": "EmployeeOnboarding_ClockifyCreds",
-    "TrelloBoardUrl": "https://trello.com/b/REPLACE_WITH_BOARD_ID/it-onboarding",
+    "TrelloBoardUrl": "https://trello.com/b/zpqk24yb/it-onboarding",
     "ClockifyTeamUrl": "https://app.clockify.me/teams",
     "TemplatesFolderPath": "..\\Templates",
     "MasterHrExcelPath": "..\\Templates\\Master_HR_Registry.xlsx",

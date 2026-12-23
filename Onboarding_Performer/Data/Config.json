@@ -11,7 +11,7 @@
     "TemplatesFolderPath": "..\\Templates",
     "MasterHrExcelPath": "..\\Templates\\Master_HR_Registry.xlsx",
     "OutputRootFolder": "Data\\Output\\Employees",
-    "GeminiModel": "gemini-2.5-flash"
+    "GeminiModel": "gemini-3.5-flash-lite"
   },
   "Constants": {
     "MaxRetryNumber": 0,

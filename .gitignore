@@ -24,3 +24,4 @@ Onboarding_Performer/Data/Output/*
 Thumbs.db
 .vs/
 .vscode/
+**/~*.xaml

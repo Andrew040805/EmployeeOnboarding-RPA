@@ -5,16 +5,6 @@
     <x:Property Name="in_OfferPdfPath" Type="InArgument(x:String)" />
     <x:Property Name="in_EmployeeJson" Type="InArgument(x:String)" />
   </x:Members>
-  <this:PushToOrchestratorQueue.in_OfferPdfPath>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">@"C:\Users\Andrei\Desktop\RPA Project\EmployeeOnboarding-RPA\DemoScenarios\Scenario1_HappyPath_Dev\Offer_Alex_Popescu.pdf"</CSharpValue>
-    </InArgument>
-  </this:PushToOrchestratorQueue.in_OfferPdfPath>
-  <this:PushToOrchestratorQueue.in_EmployeeJson>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">@"{""FullName"":""Alex Popescu"",""PersonalEmail"":""alex.popescu98@gmail.com"",""Phone"":""+40 745 123 456"",""Department"":""Engineering"",""Role"":""Junior Software Engineer"",""StartDate"":""2027-02-01"",""SalaryEUR"":2200,""ManagerName"":""Mihai Georgescu"",""HardwareRequest"":""Standard""}"</CSharpValue>
-    </InArgument>
-  </this:PushToOrchestratorQueue.in_EmployeeJson>
   <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>

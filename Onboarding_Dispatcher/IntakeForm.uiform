@@ -1,0 +1,39 @@
+﻿{
+  "Metadata": {
+    "Id": "480f15b5-e63d-4db9-b9bb-3e17f7b6c916",
+    "Kind": "FormIo"
+  },
+  "DesignProperties": {
+    "Title": "IntakeForm",
+    "Theme": "Default",
+    "ShowInTaskbar": true,
+    "ShowMargin": true,
+    "CustomStyle": ""
+  },
+  "Data": {
+    "components": [
+      {
+        "label": "Offer Letters Folder",
+        "customClass": "folderPath",
+        "validate": {
+          "required": true
+        },
+        "key": "selectedFolder",
+        "input": true,
+        "suffix": "Select ",
+        "tableView": true,
+        "type": "filePath"
+      },
+      {
+        "label": "Start Onboarding",
+        "action": "event",
+        "showValidations": false,
+        "disableOnInvalid": true,
+        "tableView": false,
+        "key": "submit",
+        "type": "button",
+        "input": true
+      }
+    ]
+  }
+}

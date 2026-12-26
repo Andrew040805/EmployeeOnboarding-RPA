@@ -1,6 +1,6 @@
 {
   "DisplayName": "ValidateStartDate",
-  "Tooltip": null,
+  "Tooltip": "Validates candidate start date format, non-past rule, and business day rule.",
   "HelpLink": null,
   "Color": null,
   "OriginalIconFileName": null,
@@ -8,11 +8,11 @@
     {
       "Name": "in_StartDate",
       "DisplayName": "in_StartDate",
-      "Category": null,
+      "Category": "Input",
       "Tooltip": null,
       "Placeholder": null,
-      "Widget": null,
-      "IsRequired": false,
+      "Widget": "TextComposer",
+      "IsRequired": true,
       "IsPrincipal": true,
       "ArgumentType": 0,
       "DataSourceItems": null

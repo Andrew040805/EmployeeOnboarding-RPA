@@ -1,0 +1,14 @@
+﻿{
+  "Name": "SEND INVITE",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "kAXATtluak697e0r5TiF8A",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/kAXATtluak697e0r5TiF8A",
+  "ParentRef": "YldK5txjGEKrUEdlNk-Psg/rygj5KD5JUChV8baE2Qh4Q",
+  "Created": "2026-12-26T09:18:13.3381898Z",
+  "Updated": "2026-12-26T09:18:13.3381898Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

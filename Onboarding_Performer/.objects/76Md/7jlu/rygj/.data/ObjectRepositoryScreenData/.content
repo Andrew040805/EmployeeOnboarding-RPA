@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryScreenData ContentHash="XpH7mn9ZqUm9b7Gfkx82Yw" Reference="YldK5txjGEKrUEdlNk-Psg/rygj5KD5JUChV8baE2Qh4Q" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:p="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryScreenData.Data>
+    <TargetApp x:Key="TargetApp" Area="-9, -9, 1938, 1048" BrowserType="Edge" ContentHash="sCHKFb0Y8kGunZfW7JERug" IconBase64="iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAQYSURBVHhe7VtBbtNAFLWaVGIZiQsg9QKIE1Q9AeoFirhBT0B7AugJCquSFJFKsGFDkOiGDe2im668gQUbLDUOKS2t8UtniDs827H/THBsnvSkxPPtzH/z58+34/FmQXt/uNruhk+XuuFRqzcMWt0wqiTRt144iLnb6p49VN0vh04/6iztj55U2uF8+rEYj5RLs2O5F96fnMwvuoj07+yN7yn3stF6Nd4gF6gJxxvKTY56O6+ZIgJChJ9QP2KKK7eniBvqNOfz6Hv9oKNcj52PMyUxqjXb3eGWcr9xo68ZKOfPHpLGRrC9N1xF+MdVEzeoO9svh88gwIA1NoFxeX8EARa51JUyQAJkDU549/UoWhuMo53Ti+jDt1+RH15FSeA7jqN9/fB8Ys+uY5NzEUA7HVxcK1dnB85j17RFpwKsvB1FL/xL5Up5rB+O6fVt0JkAjz+dlxpxBlyL/YYNOhFg++Sn6no6IM5xcDWJEPDgy+Vk/pui+eF1tPJmmguQFzaPzie/kTxeltYFyAp5OIc5jZzAztVEOxyEo8lEiM/H36eJE+JIE6VVAbJGfuf0UtRZ03mNPDHzaE0AzFMGjJK0k2nOA9JpYEUAZHtzTQfM+VuGWc7bSI5WBGDzfhGcB8UCYPQZFsF5UCwAG30kPGY7K+flPCgWwFy38V06+qgJGGw7D4oEWP/4d+ZHRDDbIjQBUR+8+0FtpRQJgKLGhHTJA1ERarh0HhQJkOyoBrMrSn0Thang0nlQJIA/up2oIAizyyKcRQVpq7YvSpEAJg6+Fpv/ZgFlo7YvSqsCFE2ALIm6vPdn/KcCrL0fqzOnsJFEi9BqDsD9PbPL4vbJdCXBZ2bjkiIB4HASWLKYXR4x75NzH5+RFLHMuk6MIgFoHRCHNbMtwmQlaOOmKosiAVCamsDIMdsiNAERKlkJIlTZvYB0KWMFlquKUCQAyG5cpFGQ9oDFhQhiAdhSho5K5+28RBALALKQtVHVzUMEKwKgo+iUCTzUqLoIVgQANz/zR+I2lrEsEaQCWxMAZI/HAHQUf3Kwc2ZlmgiV+V9Ak+UDDUQDaoe8iMCowg5/kSePmyLYiC7rAoBpkZAE8gOWUFSTuuzFeeYom3kEImjbSuUAk8mbHClcPAzVdCYAiNEyb5jKYCHfD0gSI5iVG7JQ5jFbEc5FAE1EBMTA3E+LDOQAtGPVgD27jk3OVQBGOKnJ2l3z/2tyeFmQNDSC7V448PC6KGtsBHvhrocXhmljIzi62VnW0DzgT5wHsHmAGNSbe8ntdP2gEx9s1pYZE2qvIDOuHb20PYQIC3ZCnbh8K/QJ6ixCrvN/cLOHsFZbZz22VzAPKhoWV4jeMIjrnC2vH033CJbBzc6ys+coHau+fR6lParbyY6wXHjebxhHzLKNSkbkAAAAAElFTkSuQmCC" Reference="YldK5txjGEKrUEdlNk-Psg/rygj5KD5JUChV8baE2Qh4Q" Selector="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" Version="V3">
+      <TargetApp.Arguments>
+        <p:InArgument x:TypeArguments="x:String" />
+      </TargetApp.Arguments>
+      <TargetApp.Url>
+        <p:InArgument x:TypeArguments="x:String">
+          <p:CSharpValue x:TypeArguments="x:String">in_ClockifyTeamUrl</p:CSharpValue>
+        </p:InArgument>
+      </TargetApp.Url>
+      <TargetApp.WorkingDirectory>
+        <p:InArgument x:TypeArguments="x:String" />
+      </TargetApp.WorkingDirectory>
+      <imageRef attrName="InformativeScreenshot" originalValue="90985887e4d09a83d9cabb65077970ef.jpg" xmlns="">0JtmUi15MjE2mtKjHKFat2w</imageRef>
+    </TargetApp>
+    <scg:List x:TypeArguments="ObjectRepositoryVariableData" x:Key="Variables" Capacity="1">
+      <ObjectRepositoryVariableData IsVariable="False" Name="in_ClockifyTeamUrl" />
+    </scg:List>
+  </ObjectRepositoryScreenData.Data>
+</ObjectRepositoryScreenData>

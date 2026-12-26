@@ -1,4 +1,12 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Clockify_AddTeamMember" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Clockify_AddTeamMember" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Department" Type="InArgument(x:String)" />
+    <x:Property Name="in_CorporateEmail" Type="InArgument(x:String)" />
+    <x:Property Name="in_FullName" Type="InArgument(x:String)" />
+    <x:Property Name="in_ClockifyTeamUrl" Type="InArgument(x:String)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -24,6 +32,20 @@
       <x:String>System.Windows.Markup</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -48,13 +70,140 @@
       <AssemblyReference>System.Xml.Linq</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Clockify_AddTeamMember" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Clockify_AddTeamMember" sap:VirtualizedContainerService.HintSize="574.8000000000001,1076" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="SingleWindow" DisplayName="Edge Team • Clockify" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="451.2,887.2" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="18fc0f87-b5a1-4950-b233-508469345071" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,684" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click 'Add Full member'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="18fc0f87-b5a1-4950-b233-508469345071" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="app.clockify.me/teams" ContentHash="5L3BHsvBE0yQSflcMNK8aQ" DesignTimeRectangle="1644, 442, 210, 50" ElementType="Button" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='submit' class='cl-cursor-disabled cl-d-none-print ui-button ui-button--cta ui-button--regular' aaname=' Add  Full member ' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='ADD FULL MEMBER' /&gt;" Guid="bb191d65-5a79-4acc-ae1c-886e9ee92233" InformativeScreenshot="9ae46c7b06f04efc3b3b0c60b8c3cb2d.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/oG9olYOX_k2rs0bA0yOEVw" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="1658, 454, 182, 26" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='ui_button_text_7' tag='SPAN' type='' class='ui-button__text' aaname=' Add  Full member ' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='ADD FULL MEMBER' /&gt;" Guid="4d7fe555-c01a-4d8e-ad81-b0237a88de76" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Separate multiple email…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="HardwareEvents" ScopeIdentifier="18fc0f87-b5a1-4950-b233-508469345071" Version="V5">
+              <uix:NTypeInto.EmptyFieldMode>
+                <InArgument x:TypeArguments="uix:NEmptyFieldMode">
+                  <CSharpValue x:TypeArguments="uix:NEmptyFieldMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">UiPath.UIAutomationNext.Enums.NEmptyFieldMode.None</CSharpValue>
+                </InArgument>
+              </uix:NTypeInto.EmptyFieldMode>
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="app.clockify.me/teams" ContentHash="nR3-0nZlOk-GuJvqUnB6Rg" DesignTimeRectangle="497, 611, 933, 50" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='zm-search-box' tag='INPUT' type='text' class='cl-form-control cl-border-0 cl-w-100 cl-no-outline cl-padding-left-sm' placeholder='Enter one or more email addresses' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="25327f1a-8278-4386-b340-ba9dda7c2cdd" InformativeScreenshot="2b3a8ebb74f07b33b3017eb74de8c4c7.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/VIJ1twoCpUGvYuS2-CYbog" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="489, 571, 960, 26" ElementType="Text" FuzzySelectorArgument="&lt;webctrl class='cl-text-gray-9' tag='SPAN' type='' aaname='Separate multiple emails with commas, spaces, or semicolons.' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Separate multiple emails with commas, spaces, or semicolons.' /&gt;" Guid="a49ca0f2-c4b5-45ad-82e9-9ea035cbf141" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.Text>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">in_CorporateEmail + "[k(enter)]"</CSharpValue>
+                </InArgument>
+              </uix:NTypeInto.Text>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1.5" DisplayName="Click 'SEND INVITE'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,184.8" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="18fc0f87-b5a1-4950-b233-508469345071" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="app.clockify.me/teams" ContentHash="C_z3H23XpUChTCYDIO4DlQ" DesignTimeRectangle="1312, 764, 130, 49" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname=' SEND INVITE ' tag='BUTTON' type='button' /&gt;" Guid="d9920a0c-d862-48e4-8a0c-67da1cce4b21" InformativeScreenshot="277ace593b921887705be86c8484cca0.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/kAXATtluak697e0r5TiF8A" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.CloseMode>
+        <InArgument x:TypeArguments="uix:NAppCloseMode">
+          <CSharpValue x:TypeArguments="uix:NAppCloseMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">UiPath.UIAutomationNext.Enums.NAppCloseMode.Never</CSharpValue>
+        </InArgument>
+      </uix:NApplicationCard.CloseMode>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.OpenMode>
+        <InArgument x:TypeArguments="uix:NAppOpenMode">
+          <CSharpValue x:TypeArguments="uix:NAppOpenMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">UiPath.UIAutomationNext.Enums.NAppOpenMode.Always</CSharpValue>
+        </InArgument>
+      </uix:NApplicationCard.OpenMode>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1048" BrowserType="Edge" ContentHash="XpH7mn9ZqUm9b7Gfkx82Yw" IconBase64="iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAQYSURBVHhe7VtBbtNAFLWaVGIZiQsg9QKIE1Q9AeoFirhBT0B7AugJCquSFJFKsGFDkOiGDe2im668gQUbLDUOKS2t8UtniDs827H/THBsnvSkxPPtzH/z58+34/FmQXt/uNruhk+XuuFRqzcMWt0wqiTRt144iLnb6p49VN0vh04/6iztj55U2uF8+rEYj5RLs2O5F96fnMwvuoj07+yN7yn3stF6Nd4gF6gJxxvKTY56O6+ZIgJChJ9QP2KKK7eniBvqNOfz6Hv9oKNcj52PMyUxqjXb3eGWcr9xo68ZKOfPHpLGRrC9N1xF+MdVEzeoO9svh88gwIA1NoFxeX8EARa51JUyQAJkDU549/UoWhuMo53Ti+jDt1+RH15FSeA7jqN9/fB8Ys+uY5NzEUA7HVxcK1dnB85j17RFpwKsvB1FL/xL5Up5rB+O6fVt0JkAjz+dlxpxBlyL/YYNOhFg++Sn6no6IM5xcDWJEPDgy+Vk/pui+eF1tPJmmguQFzaPzie/kTxeltYFyAp5OIc5jZzAztVEOxyEo8lEiM/H36eJE+JIE6VVAbJGfuf0UtRZ03mNPDHzaE0AzFMGjJK0k2nOA9JpYEUAZHtzTQfM+VuGWc7bSI5WBGDzfhGcB8UCYPQZFsF5UCwAG30kPGY7K+flPCgWwFy38V06+qgJGGw7D4oEWP/4d+ZHRDDbIjQBUR+8+0FtpRQJgKLGhHTJA1ERarh0HhQJkOyoBrMrSn0Thang0nlQJIA/up2oIAizyyKcRQVpq7YvSpEAJg6+Fpv/ZgFlo7YvSqsCFE2ALIm6vPdn/KcCrL0fqzOnsJFEi9BqDsD9PbPL4vbJdCXBZ2bjkiIB4HASWLKYXR4x75NzH5+RFLHMuk6MIgFoHRCHNbMtwmQlaOOmKosiAVCamsDIMdsiNAERKlkJIlTZvYB0KWMFlquKUCQAyG5cpFGQ9oDFhQhiAdhSho5K5+28RBALALKQtVHVzUMEKwKgo+iUCTzUqLoIVgQANz/zR+I2lrEsEaQCWxMAZI/HAHQUf3Kwc2ZlmgiV+V9Ak+UDDUQDaoe8iMCowg5/kSePmyLYiC7rAoBpkZAE8gOWUFSTuuzFeeYom3kEImjbSuUAk8mbHClcPAzVdCYAiNEyb5jKYCHfD0gSI5iVG7JQ5jFbEc5FAE1EBMTA3E+LDOQAtGPVgD27jk3OVQBGOKnJ2l3z/2tyeFmQNDSC7V448PC6KGtsBHvhrocXhmljIzi62VnW0DzgT5wHsHmAGNSbe8ntdP2gEx9s1pYZE2qvIDOuHb20PYQIC3ZCnbh8K/QJ6ixCrvN/cLOHsFZbZz22VzAPKhoWV4jeMIjrnC2vH033CJbBzc6ys+coHau+fR6lParbyY6wXHjebxhHzLKNSkbkAAAAAElFTkSuQmCC" InformativeScreenshot="90985887e4d09a83d9cabb65077970ef.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/rygj5KD5JUChV8baE2Qh4Q" Selector="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" Version="V3">
+          <uix:TargetApp.Arguments>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:TargetApp.Arguments>
+          <uix:TargetApp.Url>
+            <InArgument x:TypeArguments="x:String">
+              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">in_ClockifyTeamUrl</CSharpValue>
+            </InArgument>
+          </uix:TargetApp.Url>
+          <uix:TargetApp.WorkingDirectory>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:TargetApp.WorkingDirectory>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+      <ui:LogMessage.Message>
+        <InArgument x:TypeArguments="x:Object">
+          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">$"Invited '{in_FullName}' ({in_CorporateEmail}, {in_Department}) to Clockify workspace."</CSharpValue>
+        </InArgument>
+      </ui:LogMessage.Message>
+    </ui:LogMessage>
   </Sequence>
 </Activity>

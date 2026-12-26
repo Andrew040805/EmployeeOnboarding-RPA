@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Add Full member",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "oG9olYOX_k2rs0bA0yOEVw",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/oG9olYOX_k2rs0bA0yOEVw",
+  "ParentRef": "YldK5txjGEKrUEdlNk-Psg/rygj5KD5JUChV8baE2Qh4Q",
+  "Created": "2026-12-26T09:05:04.3386161Z",
+  "Updated": "2026-12-26T09:05:04.3386161Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

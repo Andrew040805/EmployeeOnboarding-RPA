@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Edge IT Onboarding  Trello",
+  "Type": "App",
+  "Id": "OjVoCxjYjEafC5KSFP1P7Q",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/OjVoCxjYjEafC5KSFP1P7Q",
+  "Created": "2026-12-23T17:07:23.9862741Z",
+  "Updated": "2026-12-23T17:07:23.9862741Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Test Card",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "puEaAvIZ7ECawuVQTWbbXQ",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/puEaAvIZ7ECawuVQTWbbXQ",
+  "ParentRef": "YldK5txjGEKrUEdlNk-Psg/dQx_fJBxrkCvQ-Q97NjY7Q",
+  "Created": "2026-12-23T20:01:02.0375087Z",
+  "Updated": "2026-12-23T20:01:02.0375087Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

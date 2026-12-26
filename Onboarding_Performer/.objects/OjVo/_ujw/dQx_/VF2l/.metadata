@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Add a more detailed des…",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "VF2lR7wc_02w7VA8KW2SNA",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/VF2lR7wc_02w7VA8KW2SNA",
+  "ParentRef": "YldK5txjGEKrUEdlNk-Psg/dQx_fJBxrkCvQ-Q97NjY7Q",
+  "Created": "2026-12-23T20:10:00.5193106Z",
+  "Updated": "2026-12-23T20:10:00.5193106Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

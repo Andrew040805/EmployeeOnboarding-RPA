@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="EwKqTLuZpEmdQI_2PnKQVw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="trello.com/c/ybrUiyjM/1-test-card" DesignTimeRectangle="364, 887, 71, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Save' parentid='overlay-contents' tag='BUTTON' type='button' /&gt;" Guid="a700e2ba-8361-4812-9f35-a54140a720a3" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Test Card on IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="d54ec301a91084add7eff29c2eba6a14.jpg" xmlns="">0gnaQzC3BgkCEln50MV5CYg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

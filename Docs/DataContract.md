@@ -1,6 +1,11 @@
 # Data Contract — Employee Onboarding RPA
 
-## 1. Orchestrator Queue (`EmployeeOnboarding_NewHires`) — `SpecificContent`
+## 1. Orchestrator Queue (`EmployeeOnboarding_NewHires`)
+
+* **Queue Name:** `EmployeeOnboarding_NewHires`
+* **Transaction Reference:** `<FullName> | <Department>` (e.g., `"Alex Popescu | Engineering"`)
+
+### `SpecificContent`
 | Key | Type | Format / Allowed Values | Example |
 | :--- | :--- | :--- | :--- |
 | `FullName` | `string` | First + Last name | `"Alex Popescu"` |
@@ -8,7 +13,7 @@
 | `Phone` | `string` | Phone number | `"+40 745 123 456"` |
 | `Department` | `string` | `Engineering` \| `QA` \| `HR` \| `Sales` | `"Engineering"` |
 | `Role` | `string` | Job title | `"Junior Software Engineer"` |
-| `StartDate` | `string` | `YYYY-MM-DD` | `"2027-02-01"` |
+| `StartDate` | `string` | `YYYY-MM-DD` (must be a business day) | `"2027-02-01"` |
 | `SalaryEUR` | `int` | Monthly gross salary (integer) | `2200` |
 | `ManagerName` | `string` | Direct manager name | `"Mihai Georgescu"` |
 | `HardwareRequest` | `string` | `"Standard"` or exact custom request | `"Standard"` |
@@ -21,3 +26,34 @@
 | `out_ProbationEndDate` | `GenerateCorporateCredentials.xaml` | `StartDate + 90 days` (`YYYY-MM-DD`) |
 | `out_AssignedHardwareKit` | `GenerateCorporateCredentials.xaml` | Mapped by `Department` |
 | `out_EmployeeId` | `CheckDuplicateAndUpdateExcel.xaml` | `EMP-001`, `EMP-002`... |
+
+## 3. Business Validation Rules (`BusinessRuleException`)
+| Rule | Trigger Condition | Handling |
+| :--- | :--- | :--- |
+| Duplicate Candidate | `PersonalEmail` already exists in `Master_HR_Registry.xlsx` | Mark transaction `Failed (Business)`, send HR alert email |
+| Invalid Start Date | `StartDate` falls on Saturday or Sunday | Mark transaction `Failed (Business)`, send HR alert email |
+| Special Hardware Request | `HardwareRequest` differs from `"Standard"` (requires manual approval) | Mark transaction `Failed (Business)`, send HR alert email |
+
+## 4. Outputs & External Provisioning
+* **Master HR Registry:** `Templates/Master_HR_Registry.xlsx` (sheet `Employees`) — appends one row per valid employee (`EmployeeId`, `FullName`, `PersonalEmail`, `CorporateEmail`, `Phone`, `Department`, `Role`, `StartDate`, `ProbationEndDate`, `SalaryEUR`, status `Active`).
+* **Employee Document Package:** `Onboarding_Performer/Data/Output/Employees/<EmployeeId>_<FirstName>_<LastName>/` — generated DOCX + PDF pairs for `Employment Contract`, `NDA`, and `Welcome Pack`.
+* **Trello (`IT Onboarding` board):** Card titled `[<EmployeeId>] <FullName> - <Department>` created in the list matching `Department` (`Engineering`, `QA`, `HR`, `Sales`).
+* **Clockify (`Team`):** Member invitation sent to `out_CorporateEmail` with role `Member`.
+* **Email Notifications (SMTP via `Gmail_SMTP_Credentials`):**
+  * Candidate Welcome Email (HTML + 3 PDF attachments)
+  * HR Completion Summary Email (HTML)
+  * HR Business Exception Alert Email (HTML)
+  * Final Execution Report Email (HTML summary table + Excel report attachment)
+
+## 5. Final Execution Report (`End Process`)
+* **Output Path:** `Onboarding_Performer/Data/Output/Reports/Onboarding_ExecutionReport_<yyyyMMdd_HHmmss>.xlsx`
+* **Sheet Name:** `ExecutionReport`
+
+| Column | Type | Allowed Values / Description |
+| :--- | :--- | :--- |
+| `Timestamp` | `string` | `yyyy-MM-dd HH:mm:ss` |
+| `TransactionReference` | `string` | `<FullName> \| <Department>` |
+| `PersonalEmail` | `string` | Candidate personal email |
+| `Department` | `string` | `Engineering` \| `QA` \| `HR` \| `Sales` |
+| `Status` | `string` | `Success` \| `Business Exception` \| `System Exception` |
+| `Details` | `string` | Completion summary or exact exception message |

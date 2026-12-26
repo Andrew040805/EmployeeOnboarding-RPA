@@ -10,6 +10,7 @@
     "SmtpServer": "smtp.gmail.com",
     "SmtpPort": "587",
     "HrNotificationEmail": "employee.onboarding.team@gmail.com",
+	  "CompanyDomain": "techcorp.ro",
     "TestRecipientOverride": "employee.onboarding.team@gmail.com",
     "TrelloBoardUrl": "https://trello.com/b/zpqk24yb/it-onboarding",
     "ClockifyTeamUrl": "https://app.clockify.me/teams",

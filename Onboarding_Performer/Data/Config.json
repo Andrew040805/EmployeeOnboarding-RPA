@@ -1,4 +1,4 @@
-{
+﻿{
   "Settings": {
     "logF_BusinessProcessName": "EmployeeOnboarding_Performer",
     "OrchestratorQueueName": "EmployeeOnboarding_NewHires",
@@ -6,6 +6,11 @@
     "GeminiApiKeyAsset": "EmployeeOnboarding_GeminiApiKey",
     "TrelloCredsAsset": "EmployeeOnboarding_TrelloCreds",
     "ClockifyCredsAsset": "EmployeeOnboarding_ClockifyCreds",
+    "SmtpCredentialAsset": "Gmail_SMTP_Credentials",
+    "SmtpServer": "smtp.gmail.com",
+    "SmtpPort": "587",
+    "HrNotificationEmail": "employee.onboarding.team@gmail.com",
+    "TestRecipientOverride": "employee.onboarding.team@gmail.com",
     "TrelloBoardUrl": "https://trello.com/b/zpqk24yb/it-onboarding",
     "ClockifyTeamUrl": "https://app.clockify.me/teams",
     "TemplatesFolderPath": "..\\Templates",

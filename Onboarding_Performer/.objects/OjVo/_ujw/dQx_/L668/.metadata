@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Add a card",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "L6682revbE2dJhYug8hH6A",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/L6682revbE2dJhYug8hH6A",
+  "ParentRef": "YldK5txjGEKrUEdlNk-Psg/dQx_fJBxrkCvQ-Q97NjY7Q",
+  "Created": "2026-12-23T19:40:36.1432783Z",
+  "Updated": "2026-12-23T19:40:36.1432783Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

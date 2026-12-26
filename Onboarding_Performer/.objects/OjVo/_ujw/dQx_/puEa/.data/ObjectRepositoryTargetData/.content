@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="dycNv0XIdUC9JRFub3XVYw" Reference="YldK5txjGEKrUEdlNk-Psg/puEaAvIZ7ECawuVQTWbbXQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:p="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="trello.com/b/zpqk24yb/it-onboarding" DesignTimeRectangle="54, 382, 235, 25" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="2eb074d4-2f9a-4001-891d-0772ec2409bc" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.FullSelectorArgument>
+        <p:InArgument x:TypeArguments="x:String">
+          <p:CSharpValue x:TypeArguments="x:String">$"&lt;webctrl parentid='board' tag='A' innertext='{out_CardTitle}' /&gt;"</p:CSharpValue>
+        </p:InArgument>
+      </TargetAnchorable.FullSelectorArgument>
+      <imageRef attrName="InformativeScreenshot" originalValue="46ba1e43cb449ea9d759b8c549672ca9.jpg" xmlns="">0deEIuUbVCEe6lRLCGbdvXA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Separate multiple email…",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "VIJ1twoCpUGvYuS2-CYbog",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/VIJ1twoCpUGvYuS2-CYbog",
+  "ParentRef": "YldK5txjGEKrUEdlNk-Psg/rygj5KD5JUChV8baE2Qh4Q",
+  "Created": "2026-12-26T09:07:49.7862329Z",
+  "Updated": "2026-12-26T09:07:49.7862329Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

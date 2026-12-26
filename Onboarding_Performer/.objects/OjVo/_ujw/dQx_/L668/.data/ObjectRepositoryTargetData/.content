@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="JrS9SJmn6U-D15tKskIkWQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="trello.com/b/zpqk24yb/it-onboarding" DesignTimeRectangle="39, 372, 230, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-label='Add a card in Engineering' tag='BUTTON' type='button' /&gt;" Guid="8c5a241a-8dec-4f05-a31c-6638f6052786" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="7b02588e8110dec9f8b144f83173bb3e.jpg" xmlns="">0pbqeJl--KUK0_XxP8SQ1XQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

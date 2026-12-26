@@ -25,3 +25,5 @@ Thumbs.db
 .vs/
 .vscode/
 **/~*.xaml
+
+.storage/

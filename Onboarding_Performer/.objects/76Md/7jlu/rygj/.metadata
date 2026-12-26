@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Edge Team • Clockify",
+  "Type": "Screen",
+  "Id": "rygj5KD5JUChV8baE2Qh4Q",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/rygj5KD5JUChV8baE2Qh4Q",
+  "ParentRef": "YldK5txjGEKrUEdlNk-Psg/7jlu1qnNYUSjG7XK7tB6zQ",
+  "Created": "2026-12-23T21:30:43.2850894Z",
+  "Updated": "2026-12-23T21:30:43.2850894Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

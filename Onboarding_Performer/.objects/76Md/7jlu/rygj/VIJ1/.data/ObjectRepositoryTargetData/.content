@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="nR3-0nZlOk-GuJvqUnB6Rg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.clockify.me/teams" DesignTimeRectangle="497, 611, 933, 50" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='zm-search-box' tag='INPUT' type='text' class='cl-form-control cl-border-0 cl-w-100 cl-no-outline cl-padding-left-sm' placeholder='Enter one or more email addresses' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="25327f1a-8278-4386-b340-ba9dda7c2cdd" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="489, 571, 960, 26" ElementType="Text" FuzzySelectorArgument="&lt;webctrl class='cl-text-gray-9' tag='SPAN' type='' aaname='Separate multiple emails with commas, spaces, or semicolons.' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Separate multiple emails with commas, spaces, or semicolons.' /&gt;" Guid="a49ca0f2-c4b5-45ad-82e9-9ea035cbf141" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="2b3a8ebb74f07b33b3017eb74de8c4c7.jpg" xmlns="">0knpReS2ywkOxQUquKOaIcA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">TypeInto</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

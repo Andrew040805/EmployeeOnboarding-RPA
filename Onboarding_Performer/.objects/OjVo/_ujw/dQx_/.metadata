@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Edge IT Onboarding  Trello(1)",
+  "Type": "Screen",
+  "Id": "dQx_fJBxrkCvQ-Q97NjY7Q",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/dQx_fJBxrkCvQ-Q97NjY7Q",
+  "ParentRef": "YldK5txjGEKrUEdlNk-Psg/_ujwbe71VEiA98PfGUitBA",
+  "Created": "2026-12-23T17:12:33.1055466Z",
+  "Updated": "2026-12-23T17:12:33.1055466Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

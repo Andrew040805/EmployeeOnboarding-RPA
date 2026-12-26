@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Edge Team • Clockify",
+  "Type": "App",
+  "Id": "76MdM9XP_0ONX245mNT7LA",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/76MdM9XP_0ONX245mNT7LA",
+  "Created": "2026-12-23T21:30:43.2284287Z",
+  "Updated": "2026-12-23T21:30:43.2284287Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

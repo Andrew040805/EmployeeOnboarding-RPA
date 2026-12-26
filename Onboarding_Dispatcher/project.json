@@ -2,7 +2,7 @@
   "name": "Onboarding_Dispatcher",
   "projectId": "ecaccdae-130e-47e4-842a-50e746b4454e",
   "description": "Collects onboarding requests via UiPath Form and Offer Letter PDFs (parsed with Gemini API) and pushes items to Orchestrator Queue.",
-  "main": "Main.xaml",
+  "main": "Employee Onboarding Dispatcher.xaml",
   "dependencies": {
     "UiPath.Form.Activities": "[26.4.0]",
     "UiPath.PDF.Activities": "[4.7.1]",
@@ -47,8 +47,8 @@
   "expressionLanguage": "CSharp",
   "entryPoints": [
     {
-      "filePath": "Main.xaml",
-      "uniqueId": "a0e27227-6582-41eb-857d-3b8e52919d20",
+      "filePath": "Employee Onboarding Dispatcher.xaml",
+      "uniqueId": "1c4652ec-fac5-49ec-a3e4-fc42f1fcfd77",
       "input": [],
       "output": []
     }

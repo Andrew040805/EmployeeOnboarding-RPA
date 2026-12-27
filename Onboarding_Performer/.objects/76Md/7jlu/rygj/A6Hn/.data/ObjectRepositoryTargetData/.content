@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="HuoQvKpnnkKLSZSB8x5KiQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.clockify.me/teams" DesignTimeRectangle="1312, 700, 130, 49" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname=' SEND INVITE ' tag='BUTTON' type='button' /&gt;" Guid="de748591-15fd-42eb-aa53-3382d432fdf7" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="39412aaf876b918a22078d4b9b86a841.jpg" xmlns="">05ISMtsh6xEeWlqPzlL9b4w</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">CheckState</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

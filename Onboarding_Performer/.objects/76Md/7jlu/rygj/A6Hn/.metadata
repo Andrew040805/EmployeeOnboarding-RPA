@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Wait For Clockify Invite Modal To Close",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "A6HnXGRTZUm4PJjO6Tclgw",
+  "Reference": "YldK5txjGEKrUEdlNk-Psg/A6HnXGRTZUm4PJjO6Tclgw",
+  "ParentRef": "YldK5txjGEKrUEdlNk-Psg/rygj5KD5JUChV8baE2Qh4Q",
+  "Created": "2026-12-27T11:46:24.2951146Z",
+  "Updated": "2026-12-27T11:46:24.2951146Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

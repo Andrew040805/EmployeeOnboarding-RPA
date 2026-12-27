@@ -32,32 +32,32 @@ End-to-end **Robotic Process Automation (RPA)** solution built in **UiPath Studi
 
 | Project / Folder | Type | Responsibilities |
 | :--- | :--- | :--- |
-| `Onboarding.Library/` | UiPath Library (`v1.0.1`) | Reusable business validation (`ValidateEmployeeData`, `ValidateStartDate`) and credential/hardware generation (`GenerateCorporateCredentials`), packaged in `LocalFeed/Onboarding.Library.1.0.1.nupkg`. |
-| `Onboarding_Dispatcher/` | UiPath Process | Attended UiPath Form (`IntakeForm.uiform`) for selecting the scenario folder, AI-assisted extraction from offer PDFs (`ExtractOfferWithGemini`), and Orchestrator queue ingestion (`PushToOrchestratorQueue`). |
-| `Onboarding_Performer/` | UiPath REFramework | Transactional processing across 4 departments (`Engineering`, `QA`, `HR`, `Sales`), Excel registry updates, Word/PDF document generation, web UI automation (Trello & Clockify), SMTP notifications, and final batch reporting. |
+| `Onboarding.Library/` | UiPath Library (`v1.0.2`) | Reusable business validation (`ValidateEmployeeData`, `ValidateStartDate`) and credential/hardware generation (`GenerateCorporateCredentials` with configurable domain & probation period, diacritic normalization, and PII-safe logging), packaged in `LocalFeed/Onboarding.Library.1.0.2.nupkg`. |
+| `Onboarding_Dispatcher/` | UiPath Process | Attended UiPath Form (`IntakeForm.uiform` with submit & window-close triggers), deterministic alphabetical PDF traversal, AI-assisted extraction via Gemini (`ExtractOfferWithGemini` with schema enforcement, retry, and PII-free logs), and retry-protected Orchestrator queue ingestion (`PushToOrchestratorQueue`). |
+| `Onboarding_Performer/` | UiPath REFramework | Transactional processing across 4 departments (`Engineering`, `QA`, `HR`, `Sales`), Excel registry updates, Word/PDF document generation, web UI automation (Trello & Clockify), retry-protected HTML SMTP notifications, resilient application cleanup (`CloseAllApplications` / `KillAllProcesses`), and consolidated final batch reporting. |
 
 ---
 
 ## End-to-End Workflow
 
 ### 1. Dispatcher (`Onboarding_Dispatcher`)
-1. Opens an interactive UiPath Form (`ShowIntakeForm.xaml` / `IntakeForm.uiform`) to pick the target folder containing candidate offer PDFs.
-2. Iterates through each PDF and calls Gemini (`ExtractOfferWithGemini.xaml`) to extract candidate fields into the schema defined in [`Docs/DataContract.md`](Docs/DataContract.md).
-3. Pushes each candidate as a transaction into the Orchestrator queue `EmployeeOnboarding_NewHires` with reference `<FullName> | <Department>` (`PushToOrchestratorQueue.xaml`).
+1. Opens an interactive UiPath Form (`ShowIntakeForm.xaml` / `IntakeForm.uiform`) to pick the target folder containing candidate offer PDFs. Closing the form via `X` is handled cleanly by `OnIntakeFormClose.xaml`.
+2. Sorts offer PDFs alphabetically (`01_` → `06_`), validates non-empty text, and calls Gemini (`ExtractOfferWithGemini.xaml`) to extract candidate fields into the schema defined in [`Docs/DataContract.md`](Docs/DataContract.md).
+3. Trims extracted values and pushes each candidate as a transaction into the Orchestrator queue `EmployeeOnboarding_NewHires` with reference `<FullName> | <Department>` (`PushToOrchestratorQueue.xaml`, wrapped in `Retry Scope`).
 
 ### 2. Performer (`Onboarding_Performer`)
 For each queue transaction:
-1. **Business Validation (`Onboarding.Library`):** Validates required fields, checks that `StartDate` is a business day (not Saturday/Sunday), and verifies that `HardwareRequest` is `"Standard"` (non-standard requests trigger a Business Exception for manual HR/IT approval).
-2. **Credential & Kit Generation (`Onboarding.Library`):** Generates corporate email (`firstname.lastname@techcorp.ro`), calculates `ProbationEndDate` (`StartDate + 90 days`), and maps the department hardware kit.
-3. **HR Registry & Duplicate Check (`CheckDuplicateAndUpdateExcel.xaml`):** Checks `Templates/Master_HR_Registry.xlsx` for existing `PersonalEmail` entries. If unique, assigns the next sequential ID (`EMP-001`, `EMP-002`, ...) and appends the employee record (`Active`).
-4. **Onboarding Package Generation (`GenerateOnboardingDocs.xaml`):** Populates Word templates (`Employment Contract`, `NDA`, `Welcome Pack`) and exports both `.docx` and `.pdf` files under `Onboarding_Performer/Data/Output/Employees/<EmployeeId>_<FirstName>_<LastName>/`.
+1. **Business Validation (`Onboarding.Library`):** Validates mandatory fields (reporting exact missing fields), `FullName` (first + last name), phone & personal email format, positive salary, allowed department, `StartDate` format (`YYYY-MM-DD`, not in the past, not Saturday/Sunday), and `"Standard"` hardware policy.
+2. **Credential & Kit Generation (`Onboarding.Library`):** Normalizes Romanian diacritics and punctuation to build corporate email (`firstname.lastname@<CompanyDomain>`), calculates `ProbationEndDate` (`StartDate + <ProbationDays>`), and maps the department hardware kit.
+3. **HR Registry & Duplicate Check (`CheckDuplicateAndUpdateExcel.xaml`):** Reads `Templates/Master_HR_Registry.xlsx` with retry protection, checks for duplicate `PersonalEmail` entries, computes the next sequential ID from the highest existing `EMP-XXX` value, and appends the employee record (`Active`).
+4. **Onboarding Package Generation (`GenerateOnboardingDocs.xaml`):** Validates Word templates, populates `Employment Contract`, `NDA`, and `Welcome Pack`, exports both `.docx` and `.pdf` (retry-protected), and verifies all PDFs under `Onboarding_Performer/Data/Output/Employees/<EmployeeId>_<FirstName>_<LastName>/`.
 5. **Web Provisioning:**
-   * **Trello (`Trello_CreateOnboardingCard.xaml`):** Creates card `[<EmployeeId>] <FullName> - <Department>` with onboarding details in the matching department column (`Engineering`, `QA`, `HR`, or `Sales`) on the `IT Onboarding` board.
-   * **Clockify (`Clockify_AddTeamMember.xaml`):** Invites the employee's corporate email as a `Member` in the Clockify workspace.
+   * **Trello (`Trello_CreateOnboardingCard.xaml`):** Creates card `[<EmployeeId>] <FullName> - <Department>` with onboarding details in the matching department column (`Engineering`, `QA`, `HR`, or `Sales`) on the `IT Onboarding` board and closes Edge cleanly.
+   * **Clockify (`Clockify_AddTeamMember.xaml`):** Invites the employee's corporate email as a member in the Clockify workspace and closes Edge cleanly.
 6. **Transactional Notifications (`Workflows/Notifications/`):**
-   * **Success:** Sends an HTML Welcome Email with the 3 generated PDFs attached (`SendWelcomeEmail.xaml`) and an HTML completion summary to HR (`SendOnboardingSummaryToHR.xaml`).
-   * **Business Exception:** Sends a formatted HR alert detailing the exact rejection reason (`SendBusinessExceptionAlert.xaml`).
-7. **Final Execution Report (`End Process` → `GenerateAndSendExecutionReport.xaml`):** Exports all processed transactions (`Success`, `Business Exception`, `System Exception`) to `Onboarding_Performer/Data/Output/Reports/Onboarding_ExecutionReport_<yyyyMMdd_HHmmss>.xlsx` and emails HR an HTML summary table with the Excel report attached.
+   * **Success:** Sends an HTML-escaped Welcome Email with the 3 sorted PDFs attached (`SendWelcomeEmail.xaml`) and an HTML completion summary to HR (`SendOnboardingSummaryToHR.xaml`), using `SecurePassword`, execution-level credential caching, and `Retry Scope`.
+   * **Business Exception:** Sends a formatted HR alert detailing the exact rejection reason (`SendBusinessExceptionAlert.xaml`). Report logging is decoupled from SMTP failures.
+7. **Final Execution Report (`End Process` → `GenerateAndSendExecutionReport.xaml`):** Preserves transaction history across retries (`dt_ExecutionReport` initialized strictly on first run), exports all processed transactions (`Success`, `Business Exception`, `System Exception`) silently to `Onboarding_Performer/Data/Output/Reports/Onboarding_ExecutionReport_<yyyyMMdd_HHmmss>.xlsx`, and emails HR a color-coded, HTML-escaped summary table with the Excel report attached.
 
 ---
 
@@ -76,7 +76,7 @@ EmployeeOnboarding-RPA/
 │   ├── PDD_EmployeeOnboarding.docx         # Process Definition Document
 │   └── SDD_EmployeeOnboarding.docx         # Solution Design Document
 ├── LocalFeed/
-│   └── Onboarding.Library.1.0.1.nupkg      # Packaged reusable library
+│   └── Onboarding.Library.1.0.2.nupkg      # Packaged reusable library
 ├── Onboarding.Library/                     # Source code for Onboarding.Library
 ├── Onboarding_Dispatcher/                  # Intake Form + Gemini extraction + Queue loader
 ├── Onboarding_Performer/                   # REFramework Performer (Docs, Web, SMTP, Reporting)
@@ -98,19 +98,20 @@ EmployeeOnboarding-RPA/
 * **Microsoft Word & Excel** installed locally (used for DOCX-to-PDF conversion and Excel processing).
 
 ### Local Package Feed
-Configure `LocalFeed/` as a package source in UiPath Studio (**Manage Packages → Settings**) so `Onboarding_Performer` can resolve `Onboarding.Library` (`1.0.1`).
+Configure `LocalFeed/` as a package source in UiPath Studio (**Manage Packages → Settings**) so `Onboarding_Performer` can resolve `Onboarding.Library` (`1.0.2`).
 
 ### UiPath Orchestrator Setup
 * **Folder:** `RPA_EmployeeOnboarding`
 * **Queue:** `EmployeeOnboarding_NewHires`
 * **Assets:**
   * `Gmail_SMTP_Credentials` *(Credential)* — Gmail address and App Password used by Performer SMTP workflows.
-  * Gemini API Key *(Asset configured for `ExtractOfferWithGemini.xaml` in Dispatcher)*.
+  * `EmployeeOnboarding_GeminiApiKey` *(Credential)* — Gemini API key retrieved by `ExtractOfferWithGemini.xaml` in Dispatcher.
 
 ### Performer Configuration (`Onboarding_Performer/Data/Config.json`)
 Verify the key settings before running:
 * `OrchestratorQueueName`: `EmployeeOnboarding_NewHires`
 * `OrchestratorQueueFolder`: `RPA_EmployeeOnboarding`
+* `CompanyDomain` / `ProbationDays`: `techcorp.ro` / `90`
 * `OutputRootFolder`: `Data\Output\Employees`
 * `ReportsOutputFolder`: `Data\Output\Reports`
 * `SmtpServer` / `SmtpPort` / `SmtpCredentialAsset`: `smtp.gmail.com` / `587` / `Gmail_SMTP_Credentials`
@@ -132,21 +133,21 @@ Verify the key settings before running:
 
 ## How to Run (Full End-to-End Demo)
 
-1. **Clean Workspace:** Ensure `Templates/Master_HR_Registry.xlsx` contains only the header row and Excel is closed. Clear any previous test files in `Onboarding_Performer/Data/Output/`, remove test cards from Trello (`IT Onboarding`), and remove test invites from Clockify (`Team`). Close open Trello/Clockify Edge tabs.
+1. **Clean Workspace:** Ensure `Templates/Master_HR_Registry.xlsx` contains only the header row and Excel/Word are closed. Clear previous test files in `Onboarding_Performer/Data/Output/`, remove test cards from Trello (`IT Onboarding`), and remove test invites from Clockify (`Team`). Close open Trello/Clockify Edge tabs.
 2. **Run Dispatcher:** Open `Onboarding_Dispatcher/Main.xaml` in UiPath Studio and run it. In the intake form, select `DemoScenarios/Scenario5_FullDemo_Mixed` and submit. Confirm 6 `New` transactions appear in Orchestrator queue `EmployeeOnboarding_NewHires`.
 3. **Run Performer:** Open `Onboarding_Performer/Main.xaml` and press **Run (`Ctrl + F5`)** without interacting with the mouse/keyboard during UI automation.
 4. **Verify Outputs:**
    * **Master HR Registry:** 4 new rows (`EMP-001` through `EMP-004`).
    * **Documents:** 4 employee folders in `Onboarding_Performer/Data/Output/Employees/` (3 DOCX + 3 PDF each).
-   * **Trello & Clockify:** 4 cards across `Engineering`, `QA`, `HR`, `Sales` and 4 Clockify member invitations.
+   * **Trello & Clockify:** 4 cards across `Engineering`, `QA`, `HR`, `Sales` and 4 Clockify member invitations, with no leftover browser windows.
    * **Reporting & Email:** 11 HTML emails in Gmail and 1 Excel report in `Onboarding_Performer/Data/Output/Reports/`.
 
 ---
 
-## Exception Handling
+## Exception Handling & Cleanup
 
-* **Business Exceptions (`BusinessRuleException`):** Duplicate personal email in Master HR Registry, weekend start date, or non-standard hardware request. Transactions are marked `Failed (Business)` without retries, logged in the final execution report, and escalated to HR via email.
-* **System Exceptions (`Exception`):** UI or environment failures trigger screenshot capture (`Exceptions_Screenshots/`), automatic REFramework retry according to queue/config settings, and logging in `ExecutionReport`.
+* **Business Exceptions (`BusinessRuleException`):** Missing required fields, invalid name/phone/email/salary, unsupported department, non-standard hardware request, past or weekend start date, or duplicate personal email in Master HR Registry. Transactions are marked `Failed (Business)` without retries, logged in the final execution report, and escalated to HR via email.
+* **System Exceptions (`Exception`):** UI or environment failures trigger screenshot capture (`Exceptions_Screenshots/`), clean shutdown of leftover Trello/Clockify browser windows (`CloseAllApplications.xaml`) and residual `EXCEL`/`WINWORD` processes (`KillAllProcesses.xaml`), and automatic REFramework recovery while preserving accumulated execution report rows.
 
 ---
 

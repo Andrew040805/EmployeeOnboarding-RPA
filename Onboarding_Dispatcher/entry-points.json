@@ -2,8 +2,8 @@
   "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
   "entryPoints": [
     {
-      "filePath": "Employee Onboarding Dispatcher.xaml",
-      "uniqueId": "1c4652ec-fac5-49ec-a3e4-fc42f1fcfd77",
+      "filePath": "Main.xaml",
+      "uniqueId": "00c48b17-d048-4efe-a76f-a27e15bf4c69",
       "type": "process"
     }
   ]

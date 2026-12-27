@@ -121,7 +121,7 @@
       <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="574.8000000000001,3468" sap2010:WorkflowViewState.IdRef="Sequence_2">
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="574.8000000000001,3544.8" sap2010:WorkflowViewState.IdRef="Sequence_2">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="trelloCardTitle" />
       <Variable x:TypeArguments="x:String" Name="employeeOutputFolder" />
@@ -149,12 +149,11 @@
     <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
       <ui:LogMessage.Message>
         <InArgument x:TypeArguments="x:Object">
-          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">"Started Process"</CSharpValue>
+          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_94">$"Started onboarding process for transaction: {(in_TransactionItem != null &amp;&amp; !string.IsNullOrWhiteSpace(in_TransactionItem.Reference) ? in_TransactionItem.Reference : "Unknown")}"</CSharpValue>
         </InArgument>
       </ui:LogMessage.Message>
     </ui:LogMessage>
-    <ui:Comment DisplayName="Comment (placeholder)" sap:VirtualizedContainerService.HintSize="478.4,88" sap2010:WorkflowViewState.IdRef="Comment_1" Text="//  Invoke steps of the process" />
-    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.4,429.6" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+    <ui:MultipleAssign DisplayName="Extract Transaction Fields Safely" sap:VirtualizedContainerService.HintSize="478.4,429.6" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
@@ -165,7 +164,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_TransactionItem.SpecificContent["FullName"] == null ? "" : in_TransactionItem.SpecificContent["FullName"].ToString()</CSharpValue>
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_95">in_TransactionItem.SpecificContent != null &amp;&amp; in_TransactionItem.SpecificContent.ContainsKey("FullName") &amp;&amp; in_TransactionItem.SpecificContent["FullName"] != null ? in_TransactionItem.SpecificContent["FullName"].ToString().Trim() : ""</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -177,7 +176,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">in_TransactionItem.SpecificContent["PersonalEmail"] == null ? "" : in_TransactionItem.SpecificContent["PersonalEmail"].ToString()</CSharpValue>
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_96">in_TransactionItem.SpecificContent != null &amp;&amp; in_TransactionItem.SpecificContent.ContainsKey("PersonalEmail") &amp;&amp; in_TransactionItem.SpecificContent["PersonalEmail"] != null ? in_TransactionItem.SpecificContent["PersonalEmail"].ToString().Trim() : ""</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -189,7 +188,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">in_TransactionItem.SpecificContent["Phone"] == null ? "" : in_TransactionItem.SpecificContent["Phone"].ToString()</CSharpValue>
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_97">in_TransactionItem.SpecificContent != null &amp;&amp; in_TransactionItem.SpecificContent.ContainsKey("Phone") &amp;&amp; in_TransactionItem.SpecificContent["Phone"] != null ? in_TransactionItem.SpecificContent["Phone"].ToString().Trim() : ""</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -201,7 +200,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_TransactionItem.SpecificContent["Department"] == null ? "" : in_TransactionItem.SpecificContent["Department"].ToString()</CSharpValue>
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_98">in_TransactionItem.SpecificContent != null &amp;&amp; in_TransactionItem.SpecificContent.ContainsKey("Department") &amp;&amp; in_TransactionItem.SpecificContent["Department"] != null ? in_TransactionItem.SpecificContent["Department"].ToString().Trim() : ""</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -213,7 +212,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">in_TransactionItem.SpecificContent["Role"] == null ? "" : in_TransactionItem.SpecificContent["Role"].ToString()</CSharpValue>
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_99">in_TransactionItem.SpecificContent != null &amp;&amp; in_TransactionItem.SpecificContent.ContainsKey("Role") &amp;&amp; in_TransactionItem.SpecificContent["Role"] != null ? in_TransactionItem.SpecificContent["Role"].ToString().Trim() : ""</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -225,7 +224,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">in_TransactionItem.SpecificContent["StartDate"] == null ? "" : in_TransactionItem.SpecificContent["StartDate"].ToString()</CSharpValue>
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_100">in_TransactionItem.SpecificContent != null &amp;&amp; in_TransactionItem.SpecificContent.ContainsKey("StartDate") &amp;&amp; in_TransactionItem.SpecificContent["StartDate"] != null ? in_TransactionItem.SpecificContent["StartDate"].ToString().Trim() : ""</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -237,7 +236,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:Int32">
-                <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">System.Convert.ToInt32(in_TransactionItem.SpecificContent["SalaryEUR"] ?? 0)</CSharpValue>
+                <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_101">in_TransactionItem.SpecificContent != null &amp;&amp; in_TransactionItem.SpecificContent.ContainsKey("SalaryEUR") &amp;&amp; in_TransactionItem.SpecificContent["SalaryEUR"] != null &amp;&amp; System.Text.RegularExpressions.Regex.IsMatch(in_TransactionItem.SpecificContent["SalaryEUR"].ToString().Trim(), @"^-?\d+$") ? System.Convert.ToInt32(in_TransactionItem.SpecificContent["SalaryEUR"].ToString().Trim()) : 0</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -249,7 +248,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">in_TransactionItem.SpecificContent["ManagerName"] == null ? "" : in_TransactionItem.SpecificContent["ManagerName"].ToString()</CSharpValue>
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_102">in_TransactionItem.SpecificContent != null &amp;&amp; in_TransactionItem.SpecificContent.ContainsKey("ManagerName") &amp;&amp; in_TransactionItem.SpecificContent["ManagerName"] != null ? in_TransactionItem.SpecificContent["ManagerName"].ToString().Trim() : ""</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -261,7 +260,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">in_TransactionItem.SpecificContent["HardwareRequest"] == null ? "Standard" : in_TransactionItem.SpecificContent["HardwareRequest"].ToString()</CSharpValue>
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_103">in_TransactionItem.SpecificContent != null &amp;&amp; in_TransactionItem.SpecificContent.ContainsKey("HardwareRequest") &amp;&amp; in_TransactionItem.SpecificContent["HardwareRequest"] != null ? in_TransactionItem.SpecificContent["HardwareRequest"].ToString().Trim() : ""</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -273,7 +272,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">in_TransactionItem.SpecificContent["OfferPdfPath"] == null ? "" : in_TransactionItem.SpecificContent["OfferPdfPath"].ToString()</CSharpValue>
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_104">in_TransactionItem.SpecificContent != null &amp;&amp; in_TransactionItem.SpecificContent.ContainsKey("OfferPdfPath") &amp;&amp; in_TransactionItem.SpecificContent["OfferPdfPath"] != null ? in_TransactionItem.SpecificContent["OfferPdfPath"].ToString().Trim() : ""</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -329,7 +328,12 @@
         </InArgument>
       </o:ValidateStartDate.in_StartDate>
     </o:ValidateStartDate>
-    <o:GenerateCorporateCredentials sap:VirtualizedContainerService.HintSize="478.4,382.4" sap2010:WorkflowViewState.IdRef="GenerateCorporateCredentials_1">
+    <o:GenerateCorporateCredentials sap:VirtualizedContainerService.HintSize="478.4,486.4" sap2010:WorkflowViewState.IdRef="GenerateCorporateCredentials_1">
+      <o:GenerateCorporateCredentials.in_CompanyDomain>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_106">in_Config["CompanyDomain"].ToString()</CSharpValue>
+        </InArgument>
+      </o:GenerateCorporateCredentials.in_CompanyDomain>
       <o:GenerateCorporateCredentials.in_Department>
         <InArgument x:TypeArguments="x:String">
           <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_23">department</CSharpValue>
@@ -340,6 +344,11 @@
           <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_24">fullName</CSharpValue>
         </InArgument>
       </o:GenerateCorporateCredentials.in_FullName>
+      <o:GenerateCorporateCredentials.in_ProbationDays>
+        <InArgument x:TypeArguments="x:Int32">
+          <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_105">Convert.ToInt32(in_Config["ProbationDays"])</CSharpValue>
+        </InArgument>
+      </o:GenerateCorporateCredentials.in_ProbationDays>
       <o:GenerateCorporateCredentials.in_StartDate>
         <InArgument x:TypeArguments="x:String">
           <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_22">startDate</CSharpValue>
@@ -361,7 +370,7 @@
         </OutArgument>
       </o:GenerateCorporateCredentials.out_ProbationEndDate>
     </o:GenerateCorporateCredentials>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info">
+    <ui:LogMessage DisplayName="Log Validation And Credentials OK" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info">
       <ui:LogMessage.Message>
         <InArgument x:TypeArguments="x:Object">
           <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_25">$"Validation &amp; credentials OK for '{fullName}': {corporateEmail} | Probation ends {probationEndDate} | Kit: {assignedHardwareKit}"</CSharpValue>
@@ -460,7 +469,7 @@
         </InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info">
+    <ui:LogMessage DisplayName="Log Documents And Registry Completed" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info">
       <ui:LogMessage.Message>
         <InArgument x:TypeArguments="x:Object">
           <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_52">$"Documents &amp; Registry completed for '{fullName}' ({employeeId}). Output folder: {employeeOutputFolder}"</CSharpValue>
@@ -517,15 +526,18 @@
         </InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info">
+    <ui:LogMessage DisplayName="Log Web Provisioning Completed" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info">
       <ui:LogMessage.Message>
         <InArgument x:TypeArguments="x:Object">
           <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_66">$"Web Provisioning completed for '{fullName}' ({employeeId}): Trello card '{trelloCardTitle}' created &amp; Clockify invite sent to '{corporateEmail}'."</CSharpValue>
         </InArgument>
       </ui:LogMessage.Message>
     </ui:LogMessage>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendWelcomeEmail - Invoke Workflow File (Workflows\Notifications\SendWelcomeEmail.xaml)" sap:VirtualizedContainerService.HintSize="478.4,232.8" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Workflows\Notifications\SendWelcomeEmail.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendWelcomeEmail - Invoke Workflow File (Workflows\Notifications\SendWelcomeEmail.xaml)" sap:VirtualizedContainerService.HintSize="478.4,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Workflows\Notifications\SendWelcomeEmail.xaml">
       <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_OrchestratorFolder">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_108">in_Config["OrchestratorQueueFolder"].ToString()</CSharpValue>
+        </InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_EmployeeFolderPath">
           <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_93">employeeOutputFolder</CSharpValue>
         </InArgument>
@@ -570,8 +582,11 @@
         </InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendOnboardingSummaryToHR - Invoke Workflow File (Workflows\Notifications\SendOnboardingSummaryToHR.xaml)" sap:VirtualizedContainerService.HintSize="478.4,224" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Workflows\Notifications\SendOnboardingSummaryToHR.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendOnboardingSummaryToHR - Invoke Workflow File (Workflows\Notifications\SendOnboardingSummaryToHR.xaml)" sap:VirtualizedContainerService.HintSize="478.4,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Workflows\Notifications\SendOnboardingSummaryToHR.xaml">
       <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_OrchestratorFolder">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_109">in_Config["OrchestratorQueueFolder"].ToString()</CSharpValue>
+        </InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_TrelloCardTitle">
           <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_81">trelloCardTitle</CSharpValue>
         </InArgument>
@@ -610,5 +625,12 @@
         </InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Onboarding Notifications Completed" sap:VirtualizedContainerService.HintSize="478.4,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info">
+      <ui:LogMessage.Message>
+        <InArgument x:TypeArguments="x:Object">
+          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_107">$"Onboarding completed end-to-end for '{fullName}' ({employeeId}): Welcome email and HR summary sent."</CSharpValue>
+        </InArgument>
+      </ui:LogMessage.Message>
+    </ui:LogMessage>
   </Sequence>
 </Activity>

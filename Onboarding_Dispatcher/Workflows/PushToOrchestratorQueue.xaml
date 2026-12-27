@@ -1,9 +1,17 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="PushToOrchestratorQueue" this:PushToOrchestratorQueue.in_OrchestratorFolder="RPA_EmployeeOnboarding" this:PushToOrchestratorQueue.in_QueueName="EmployeeOnboarding_NewHires" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="PushToOrchestratorQueue" this:PushToOrchestratorQueue.in_OrchestratorFolder="RPA_EmployeeOnboarding" this:PushToOrchestratorQueue.in_QueueName="EmployeeOnboarding_NewHires" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_OrchestratorFolder" Type="InArgument(x:String)" />
     <x:Property Name="in_QueueName" Type="InArgument(x:String)" />
-    <x:Property Name="in_OfferPdfPath" Type="InArgument(x:String)" />
-    <x:Property Name="in_EmployeeJson" Type="InArgument(x:String)" />
+    <x:Property Name="in_OfferPdfPath" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_EmployeeJson" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
   </x:Members>
   <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
@@ -11,25 +19,13 @@
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
       <x:String>System.Activities.Statements</x:String>
-      <x:String>System.Activities.Expressions</x:String>
-      <x:String>System.Activities.Validation</x:String>
-      <x:String>System.Activities.XamlIntegration</x:String>
-      <x:String>Microsoft.VisualBasic</x:String>
-      <x:String>Microsoft.VisualBasic.Activities</x:String>
       <x:String>System</x:String>
       <x:String>System.Collections</x:String>
       <x:String>System.Collections.Generic</x:String>
       <x:String>System.Collections.ObjectModel</x:String>
-      <x:String>System.Data</x:String>
-      <x:String>System.Diagnostics</x:String>
       <x:String>System.Linq</x:String>
-      <x:String>System.Net.Mail</x:String>
-      <x:String>System.Xml</x:String>
-      <x:String>System.Text</x:String>
-      <x:String>System.Xml.Linq</x:String>
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
-      <x:String>System.Windows.Markup</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
       <x:String>System.Reflection</x:String>
@@ -38,11 +34,7 @@
       <x:String>System.Dynamic</x:String>
       <x:String>System.ComponentModel</x:String>
       <x:String>System.Collections.Specialized</x:String>
-      <x:String>Emgu.CV.Aruco</x:String>
-      <x:String>Emgu.Util</x:String>
       <x:String>System.Runtime.Serialization</x:String>
-      <x:String>System.Linq.Expressions</x:String>
-      <x:String>System.Numerics</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -96,7 +88,7 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="PushToOrchestratorQueue" sap:VirtualizedContainerService.HintSize="565.2,627.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Parses extracted candidate JSON, trims values, builds Orchestrator queue payload, and pushes item with retry protection." DisplayName="PushToOrchestratorQueue" sap:VirtualizedContainerService.HintSize="574.8000000000001,1331.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="queuePayload" />
       <Variable x:TypeArguments="x:String" Name="queueReference" />
@@ -105,9 +97,40 @@
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.4,212" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+    <If DisplayName="Check Employee JSON Not Empty" sap:VirtualizedContainerService.HintSize="478.4,401.6" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">string.IsNullOrWhiteSpace(in_EmployeeJson)</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw DisplayName="Throw Empty Employee JSON Exception" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">new System.Exception("Cannot push to queue: extracted employee JSON is empty.")</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:MultipleAssign DisplayName="Build Trimmed Queue Payload" sap:VirtualizedContainerService.HintSize="478.4,212" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
@@ -130,7 +153,7 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">$"{empObj.Value&lt;string&gt;("FullName") ?? "Unknown"} | {empObj.Value&lt;string&gt;("Department") ?? "NA"}"</CSharpValue>
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">$"{(empObj.Value&lt;string&gt;("FullName") ?? "Unknown").Trim()} | {(empObj.Value&lt;string&gt;("Department") ?? "NA").Trim()}"</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
@@ -142,18 +165,18 @@
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
-                <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3" xml:space="preserve">new System.Collections.Generic.Dictionary&lt;string, object&gt;
+                <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14" xml:space="preserve">new System.Collections.Generic.Dictionary&lt;string, object&gt;
 {
-    { "FullName", empObj.Value&lt;string&gt;("FullName") ?? "" },
-    { "PersonalEmail", empObj.Value&lt;string&gt;("PersonalEmail") ?? "" },
-    { "Phone", empObj.Value&lt;string&gt;("Phone") ?? "" },
-    { "Department", empObj.Value&lt;string&gt;("Department") ?? "" },
-    { "Role", empObj.Value&lt;string&gt;("Role") ?? "" },
-    { "StartDate", empObj.Value&lt;string&gt;("StartDate") ?? "" },
+    { "FullName", (empObj.Value&lt;string&gt;("FullName") ?? "").Trim() },
+    { "PersonalEmail", (empObj.Value&lt;string&gt;("PersonalEmail") ?? "").Trim() },
+    { "Phone", (empObj.Value&lt;string&gt;("Phone") ?? "").Trim() },
+    { "Department", (empObj.Value&lt;string&gt;("Department") ?? "").Trim() },
+    { "Role", (empObj.Value&lt;string&gt;("Role") ?? "").Trim() },
+    { "StartDate", (empObj.Value&lt;string&gt;("StartDate") ?? "").Trim() },
     { "SalaryEUR", empObj.Value&lt;int?&gt;("SalaryEUR") ?? 0 },
-    { "ManagerName", empObj.Value&lt;string&gt;("ManagerName") ?? "" },
-    { "HardwareRequest", empObj.Value&lt;string&gt;("HardwareRequest") ?? "Standard" },
-    { "OfferPdfPath", in_OfferPdfPath ?? "" }
+    { "ManagerName", (empObj.Value&lt;string&gt;("ManagerName") ?? "").Trim() },
+    { "HardwareRequest", (empObj.Value&lt;string&gt;("HardwareRequest") ?? "").Trim() },
+    { "OfferPdfPath", (in_OfferPdfPath ?? "").Trim() }
 }</CSharpValue>
               </InArgument>
             </ui:AssignOperation.Value>
@@ -161,32 +184,48 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <ui:AddQueueItem TimeoutMS="{x:Null}" DisplayName="Add Queue Item" sap:VirtualizedContainerService.HintSize="478.4,226.4" sap2010:WorkflowViewState.IdRef="AddQueueItem_1" Priority="Normal">
-      <ui:AddQueueItem.FolderPath>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">in_OrchestratorFolder</CSharpValue>
-        </InArgument>
-      </ui:AddQueueItem.FolderPath>
-      <ui:AddQueueItem.ItemInformation>
-        <scg:Dictionary x:TypeArguments="x:String, InArgument" />
-      </ui:AddQueueItem.ItemInformation>
-      <ui:AddQueueItem.ItemInformationCollection>
-        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
-          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">queuePayload</CSharpValue>
-        </InArgument>
-      </ui:AddQueueItem.ItemInformationCollection>
-      <ui:AddQueueItem.QueueType>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_QueueName</CSharpValue>
-        </InArgument>
-      </ui:AddQueueItem.QueueType>
-      <ui:AddQueueItem.Reference>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">queueReference</CSharpValue>
-        </InArgument>
-      </ui:AddQueueItem.Reference>
-    </ui:AddQueueItem>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478.4,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+    <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Add Queue Item" sap:VirtualizedContainerService.HintSize="478.4,484" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="00:00:02">
+      <ui:RetryScope.ActivityBody>
+        <ActivityAction>
+          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="449.6,277.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:AddQueueItem TimeoutMS="{x:Null}" DisplayName="Push Candidate To NewHires Queue" sap:VirtualizedContainerService.HintSize="416,217.6" sap2010:WorkflowViewState.IdRef="AddQueueItem_1" Priority="Normal">
+              <ui:AddQueueItem.FolderPath>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">in_OrchestratorFolder</CSharpValue>
+                </InArgument>
+              </ui:AddQueueItem.FolderPath>
+              <ui:AddQueueItem.ItemInformation>
+                <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+              </ui:AddQueueItem.ItemInformation>
+              <ui:AddQueueItem.ItemInformationCollection>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+                  <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">queuePayload</CSharpValue>
+                </InArgument>
+              </ui:AddQueueItem.ItemInformationCollection>
+              <ui:AddQueueItem.QueueType>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_QueueName</CSharpValue>
+                </InArgument>
+              </ui:AddQueueItem.QueueType>
+              <ui:AddQueueItem.Reference>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">queueReference</CSharpValue>
+                </InArgument>
+              </ui:AddQueueItem.Reference>
+            </ui:AddQueueItem>
+          </Sequence>
+        </ActivityAction>
+      </ui:RetryScope.ActivityBody>
+      <ui:RetryScope.Condition>
+        <ActivityFunc x:TypeArguments="x:Boolean" />
+      </ui:RetryScope.Condition>
+    </ui:RetryScope>
+    <ui:LogMessage DisplayName="Log Queue Item Added" sap:VirtualizedContainerService.HintSize="478.4,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
       <ui:LogMessage.Message>
         <InArgument x:TypeArguments="x:Object">
           <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">$"Queued onboarding transaction [{queueReference}] into '{in_QueueName}'."</CSharpValue>

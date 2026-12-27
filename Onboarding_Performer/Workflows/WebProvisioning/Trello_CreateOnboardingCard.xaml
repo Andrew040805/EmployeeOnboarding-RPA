@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Trello_CreateOnboardingCard" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Trello_CreateOnboardingCard" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_CardTitle" Type="OutArgument(x:String)" />
     <x:Property Name="in_AssignedHardwareKit" Type="InArgument(x:String)" />
@@ -6,10 +6,26 @@
     <x:Property Name="in_CorporateEmail" Type="InArgument(x:String)" />
     <x:Property Name="in_StartDate" Type="InArgument(x:String)" />
     <x:Property Name="in_Role" Type="InArgument(x:String)" />
-    <x:Property Name="in_Department" Type="InArgument(x:String)" />
-    <x:Property Name="in_FullName" Type="InArgument(x:String)" />
-    <x:Property Name="in_EmployeeId" Type="InArgument(x:String)" />
-    <x:Property Name="in_TrelloBoardUrl" Type="InArgument(x:String)" />
+    <x:Property Name="in_Department" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_FullName" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_EmployeeId" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_TrelloBoardUrl" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
   </x:Members>
   <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
@@ -111,18 +127,51 @@
       <AssemblyReference>WindowsBase</AssemblyReference>
       <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
       <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Trello_CreateOnboardingCard" sap:VirtualizedContainerService.HintSize="574.8000000000001,2195.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Opens Trello IT Onboarding board in Edge, creates a card in the matching department column, populates the structured onboarding description, and closes the browser cleanly." DisplayName="Trello_CreateOnboardingCard" sap:VirtualizedContainerService.HintSize="574.8000000000001,2888.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="cardDescription" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.4,180" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+    <If DisplayName="Validate Trello Inputs" sap:VirtualizedContainerService.HintSize="478.4,401.6" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_23">string.IsNullOrWhiteSpace(in_TrelloBoardUrl) || string.IsNullOrWhiteSpace(in_Department) || string.IsNullOrWhiteSpace(in_EmployeeId)</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_24">new System.ArgumentException("TrelloBoardUrl, EmployeeId, and Department are required.")</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:MultipleAssign DisplayName="Build Trello Card Title And Description" sap:VirtualizedContainerService.HintSize="478.4,180" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
@@ -164,7 +213,7 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <uix:NApplicationCard AttachMode="SingleWindow" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Edge IT Onboarding  Trello(1)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="478.4,1992" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InUiElement="{x:Null}" InteractionMode="DebuggerApi" IsIncognito="{x:Null}" OutUiElement="{x:Null}" ScopeGuid="ee183d74-1175-4897-8a31-0e3ea421afc6" Timeout="{x:Null}" UserDataFolderMode="{x:Null}" UserDataFolderPath="{x:Null}" Version="V2" WebDriverMode="{x:Null}" WindowResize="Maximize">
+    <uix:NApplicationCard AttachMode="SingleWindow" DisplayName="Use Browser: Trello IT Onboarding" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="478.4,2073.6" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" ScopeGuid="ee183d74-1175-4897-8a31-0e3ea421afc6" Version="V2" WindowResize="Maximize">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
@@ -176,7 +225,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NClick ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickType="Single" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayAfter="{x:Null}" DelayBefore="1" DisplayName="Click 'Add a card(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_2" InUiElement="{x:Null}" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" OutUiElement="{x:Null}" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Timeout="{x:Null}" UnblockInput="{x:Null}" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayBefore="1" DisplayName="Click Add Card In Department List" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="trello.com/b/zpqk24yb/it-onboarding" DesignTimeRectangle="39, 372, 230, 40" ElementType="Button" ElementVisibilityArgument="Interactive" Guid="e1f69583-2e3f-4b28-bcf3-a8439e552442" InformativeScreenshot="0b6cc7276e53b64b820279a663f71e50.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6">
                   <uix:TargetAnchorable.FullSelectorArgument>
@@ -198,7 +247,7 @@
                 </uix:TargetAnchorable>
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NTypeInto ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickBeforeMode="Single" ClipboardMode="Never" ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="0.5" DelayBetweenKeys="{x:Null}" DeselectAfter="{x:Null}" DisplayName="Type Into 'DIV'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="334.4,213.6" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InUiElement="{x:Null}" InteractionMode="HardwareEvents" OutUiElement="{x:Null}" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Timeout="{x:Null}" Version="V5">
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DelayBefore="0.5" DisplayName="Type Card Title" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="HardwareEvents" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Version="V5">
               <uix:NTypeInto.EmptyFieldMode>
                 <InArgument x:TypeArguments="uix:NEmptyFieldMode">
                   <CSharpValue x:TypeArguments="uix:NEmptyFieldMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_19">
@@ -219,31 +268,28 @@
                 </InArgument>
               </uix:NTypeInto.Text>
             </uix:NTypeInto>
-            <uix:NClick ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickType="Single" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DisplayName="Click 'Add card'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_3" InUiElement="{x:Null}" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" OutUiElement="{x:Null}" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Timeout="{x:Null}" UnblockInput="{x:Null}" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click Confirm Add Card" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Version="V5">
               <uix:NClick.Target>
-                <uix:TargetAnchorable BrowserURL="trello.com/b/zpqk24yb/it-onboarding" ContentHash="LyRWQaQ8PkW90ose6hvn_Q" DesignTimeRectangle="39, 452, 106, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' type='submit' /&gt;" Guid="abfd288f-8d36-43c6-aa09-97de50c438b0" InformativeScreenshot="73aef942cda1afcd241d15658dc3e1b4.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/0Mo3-5OvUE6jdS55wjsH9A" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                <uix:TargetAnchorable BrowserURL="trello.com/b/zpqk24yb/it-onboarding" ContentHash="0obfzaixUE-B4Ireblmb8w" DesignTimeRectangle="39, 452, 106, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' type='submit' aaname='Add card' /&gt;" Guid="abfd288f-8d36-43c6-aa09-97de50c438b0" InformativeScreenshot="73aef942cda1afcd241d15658dc3e1b4.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/0Mo3-5OvUE6jdS55wjsH9A" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NClick ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickType="Single" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DisplayName="Click 'Test Card'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_4" InUiElement="{x:Null}" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" OutUiElement="{x:Null}" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Timeout="{x:Null}" UnblockInput="{x:Null}" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Open Created Onboarding Card" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="trello.com/b/zpqk24yb/it-onboarding" DesignTimeRectangle="54, 382, 235, 25" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="2eb074d4-2f9a-4001-891d-0772ec2409bc" InformativeScreenshot="46ba1e43cb449ea9d759b8c549672ca9.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
                   <uix:TargetAnchorable.FullSelectorArgument>
                     <InArgument x:TypeArguments="x:String">
-                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16">
-                        <CSharpValue.Result>
-                          <OutArgument x:TypeArguments="x:String" />
-                        </CSharpValue.Result>$"&lt;webctrl parentid='board' tag='A' innertext='{out_CardTitle}' /&gt;"</CSharpValue>
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_29">$"&lt;webctrl parentid='board' tag='A' innertext='{System.Security.SecurityElement.Escape(out_CardTitle)}' /&gt;"</CSharpValue>
                     </InArgument>
                   </uix:TargetAnchorable.FullSelectorArgument>
                 </uix:TargetAnchorable>
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NClick ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickType="Single" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayAfter="1" DelayBefore="{x:Null}" DisplayName="Click 'Add a more detailed des…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_5" InUiElement="{x:Null}" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" OutUiElement="{x:Null}" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Timeout="{x:Null}" UnblockInput="{x:Null}" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click Description Field" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Version="V5">
               <uix:NClick.Target>
-                <uix:TargetAnchorable BrowserURL="trello.com/c/ybrUiyjM/1-test-card" ContentHash="E4Yn8L5h-kGMm2xyrXAFQA" DesignTimeRectangle="364, 533, 655, 77" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='sGBppLgBSjJlp4' parentid='overlay-contents' tag='BUTTON' /&gt;" Guid="ff82ab32-9ef7-4ad6-96b5-70b6face53d2" InformativeScreenshot="158410fe8c6aa725295c3395499e5fb0.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/VF2lR7wc_02w7VA8KW2SNA" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Test Card on IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                <uix:TargetAnchorable BrowserURL="trello.com/c/O1m6OwdP/15-test" ContentHash="ViXPeWbgcUecdZnD1qy3Wg" DesignTimeRectangle="364, 535, 655, 77" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='overlay-contents' tag='BUTTON' data-testid='description-button' /&gt;" Guid="296cae60-2ce4-4890-9f5f-b29b34fd22f3" InformativeScreenshot="7b6d24b8352651dc65c8d7528c4f4682.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/VF2lR7wc_02w7VA8KW2SNA" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Test on IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="None" />
               </uix:NClick.Target>
             </uix:NClick>
-            <ui:SetToClipboard ContinueOnError="{x:Null}" DisplayName="Set To Clipboard" sap:VirtualizedContainerService.HintSize="416,92" sap2010:WorkflowViewState.IdRef="SetToClipboard_1">
+            <ui:SetToClipboard DisplayName="Copy Card Description To Clipboard" sap:VirtualizedContainerService.HintSize="416,92" sap2010:WorkflowViewState.IdRef="SetToClipboard_1">
               <ui:SetToClipboard.Text>
                 <InArgument x:TypeArguments="x:String">
                   <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">
@@ -253,13 +299,13 @@
                 </InArgument>
               </ui:SetToClipboard.Text>
             </ui:SetToClipboard>
-            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayBetweenShortcuts="{x:Null}" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,256.8" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_1" InUiElement="{x:Null}" InteractionMode="HardwareEvents" OutUiElement="{x:Null}" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Shortcuts="[d(hk)][d(ctrl)]v[u(ctrl)][u(hk)]" ShortcutsArgument="{x:Null}" Timeout="{x:Null}" Version="V5" />
-            <uix:NClick ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickType="Single" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayAfter="0.5" DelayBefore="{x:Null}" DisplayName="Click 'Save'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_6" InScope="{x:Null}" InUiElement="{x:Null}" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" OutUiElement="{x:Null}" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Timeout="{x:Null}" UnblockInput="{x:Null}" Version="V5">
+            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DelayAfter="0.5" DelayBefore="0.5" DisplayName="Paste Card Description" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,256.8" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_1" InteractionMode="HardwareEvents" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Shortcuts="[d(hk)][d(ctrl)]v[u(ctrl)][u(hk)]" Version="V5" />
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1.5" DisplayName="Click Save Description" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="trello.com/c/ybrUiyjM/1-test-card" ContentHash="EwKqTLuZpEmdQI_2PnKQVw" DesignTimeRectangle="364, 887, 71, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Save' parentid='overlay-contents' tag='BUTTON' type='button' /&gt;" Guid="a700e2ba-8361-4812-9f35-a54140a720a3" InformativeScreenshot="d54ec301a91084add7eff29c2eba6a14.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/YLQP7CtspUC_1hu6KFsZMA" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Test Card on IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayBetweenShortcuts="{x:Null}" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,248" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_2" InScope="{x:Null}" InUiElement="{x:Null}" InteractionMode="HardwareEvents" OutUiElement="{x:Null}" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Shortcuts="[d(hk)][k(Esc)][u(hk)]" ShortcutsArgument="{x:Null}" Timeout="{x:Null}" Version="V5" />
+            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DelayAfter="1" DisplayName="Close Card Modal (Esc)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,248" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_2" InteractionMode="HardwareEvents" ScopeIdentifier="ee183d74-1175-4897-8a31-0e3ea421afc6" Shortcuts="[d(hk)][k(Esc)][u(hk)]" Version="V5" />
           </Sequence>
         </ActivityAction>
       </uix:NApplicationCard.Body>
@@ -305,5 +351,12 @@
         </uix:TargetApp>
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
+    <ui:LogMessage DisplayName="Log Trello Card Created" sap:VirtualizedContainerService.HintSize="478.4,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+      <ui:LogMessage.Message>
+        <InArgument x:TypeArguments="x:Object">
+          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_27">$"Created Trello onboarding card '{out_CardTitle}' in list '{in_Department}'."</CSharpValue>
+        </InArgument>
+      </ui:LogMessage.Message>
+    </ui:LogMessage>
   </Sequence>
 </Activity>

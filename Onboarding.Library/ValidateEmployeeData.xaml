@@ -41,6 +41,7 @@
       </x:Property.Attributes>
     </x:Property>
   </x:Members>
+  <sap2010:Annotation.AnnotationText>UPTF000000F8eyI8SGVscExpbms+a19fQmFja2luZ0ZpZWxkIjpudWxsLCI8SW5pdGlhbFRvb2x0aXA+a19fQmFja2luZ0ZpZWxkIjoiVmFsaWRhdGVzIGNhbmRpZGF0ZSBwcm9maWxlIGZpZWxkcywgZGVwYXJ0bWVudCwgc2FsYXJ5LCBhbmQgc3RhbmRhcmQgaGFyZHdhcmUgcG9saWN5LiIsIjxWZXJzaW9uPmtfX0JhY2tpbmdGaWVsZCI6MX0=</sap2010:Annotation.AnnotationText>
   <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
@@ -115,10 +116,14 @@
       <AssemblyReference>System.Linq.Async</AssemblyReference>
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
       <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ValidateEmployeeData" sap:VirtualizedContainerService.HintSize="558,1536" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Validates candidate profile fields, department, salary, and standard hardware policy." DisplayName="ValidateEmployeeData" sap:VirtualizedContainerService.HintSize="574.8000000000001,2544.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="missingFields" />
       <Variable x:TypeArguments="s:String[]" Name="allowedDepartments">
         <Variable.Default>
           <CSharpValue x:TypeArguments="s:String[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">new string[] { "Engineering", "QA", "HR", "Sales" }</CSharpValue>
@@ -128,12 +133,33 @@
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If sap:VirtualizedContainerService.HintSize="451.2,336.8" sap2010:WorkflowViewState.IdRef="If_1">
+    <Assign DisplayName="Collect Missing Required Fields" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">missingFields</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_15" xml:space="preserve">string.Join(", ", new string[] {
+    string.IsNullOrWhiteSpace(in_FullName) ? "FullName" : null,
+    string.IsNullOrWhiteSpace(in_PersonalEmail) ? "PersonalEmail" : null,
+    string.IsNullOrWhiteSpace(in_Phone) ? "Phone" : null,
+    string.IsNullOrWhiteSpace(in_Department) ? "Department" : null,
+    string.IsNullOrWhiteSpace(in_Role) ? "Role" : null,
+    string.IsNullOrWhiteSpace(in_ManagerName) ? "ManagerName" : null,
+    string.IsNullOrWhiteSpace(in_HardwareRequest) ? "HardwareRequest" : null
+}.Where(f =&gt; f != null))</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <If DisplayName="Check Required Fields" sap:VirtualizedContainerService.HintSize="451.2,336.8" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Condition>
         <InArgument x:TypeArguments="x:Boolean">
-          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">string.IsNullOrWhiteSpace(in_FullName) || string.IsNullOrWhiteSpace(in_PersonalEmail) || string.IsNullOrWhiteSpace(in_Phone) || string.IsNullOrWhiteSpace(in_Department) || string.IsNullOrWhiteSpace(in_Role) || string.IsNullOrWhiteSpace(in_ManagerName)</CSharpValue>
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">!string.IsNullOrEmpty(missingFields)</CSharpValue>
         </InArgument>
       </If.Condition>
       <If.Then>
@@ -144,9 +170,9 @@
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
+          <Throw DisplayName="Throw Missing Required Fields BRE" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
             <InArgument x:TypeArguments="s:Exception">
-              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">new UiPath.Core.BusinessRuleException("Missing required employee fields in the offer letter.")</CSharpValue>
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">new UiPath.Core.BusinessRuleException($"Missing required employee fields: {missingFields}.")</CSharpValue>
             </InArgument>
           </Throw>
         </Sequence>
@@ -162,10 +188,40 @@
         </Sequence>
       </If.Else>
     </If>
-    <If sap:VirtualizedContainerService.HintSize="451.2,336.8" sap2010:WorkflowViewState.IdRef="If_2">
+    <If DisplayName="Check FullName and Phone Format" sap:VirtualizedContainerService.HintSize="451.2,401.6" sap2010:WorkflowViewState.IdRef="If_5">
       <If.Condition>
         <InArgument x:TypeArguments="x:Boolean">
-          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">!System.Text.RegularExpressions.Regex.IsMatch(in_PersonalEmail.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$") || in_SalaryEUR &lt;= 0</CSharpValue>
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">in_FullName.Trim().Split(new char[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length &lt; 2 || !System.Text.RegularExpressions.Regex.IsMatch(in_Phone.Trim(), @"^\+?[\d\s\-()]{7,20}$")</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw DisplayName="Throw Invalid Name or Phone BRE" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_5">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">new UiPath.Core.BusinessRuleException($"Invalid FullName ('{in_FullName}') or Phone format ('{in_Phone}'). FullName must include first and last name.")</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_12">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <If DisplayName="Check Personal Email Format" sap:VirtualizedContainerService.HintSize="451.2,336.8" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16">!System.Text.RegularExpressions.Regex.IsMatch(in_PersonalEmail.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$")</CSharpValue>
         </InArgument>
       </If.Condition>
       <If.Then>
@@ -175,9 +231,9 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2">
+          <Throw DisplayName="Throw Invalid Email BRE" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2">
             <InArgument x:TypeArguments="s:Exception">
-              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">new UiPath.Core.BusinessRuleException($"Invalid personal email ('{in_PersonalEmail}') or monthly salary ({in_SalaryEUR} EUR).")</CSharpValue>
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">new UiPath.Core.BusinessRuleException($"Invalid personal email format: '{in_PersonalEmail}'.")</CSharpValue>
             </InArgument>
           </Throw>
         </Sequence>
@@ -193,7 +249,37 @@
         </Sequence>
       </If.Else>
     </If>
-    <If sap:VirtualizedContainerService.HintSize="451.2,336.8" sap2010:WorkflowViewState.IdRef="If_3">
+    <If DisplayName="Check Positive Salary" sap:VirtualizedContainerService.HintSize="451.2,401.6" sap2010:WorkflowViewState.IdRef="If_6">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_18">in_SalaryEUR &lt;= 0</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw DisplayName="Throw Invalid Salary BRE" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_6">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_19">new UiPath.Core.BusinessRuleException($"Invalid monthly salary ({in_SalaryEUR} EUR). Salary must be greater than 0.")</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_13">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <If DisplayName="Check Allowed Department" sap:VirtualizedContainerService.HintSize="451.2,336.8" sap2010:WorkflowViewState.IdRef="If_3">
       <If.Condition>
         <InArgument x:TypeArguments="x:Boolean">
           <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">!System.Array.Exists(allowedDepartments, d =&gt; string.Equals(d, in_Department.Trim(), System.StringComparison.OrdinalIgnoreCase))</CSharpValue>
@@ -206,7 +292,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_3">
+          <Throw DisplayName="Throw Unsupported Department BRE" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_3">
             <InArgument x:TypeArguments="s:Exception">
               <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">new UiPath.Core.BusinessRuleException($"Unsupported department '{in_Department}'. Allowed: Engineering, QA, HR, Sales.")</CSharpValue>
             </InArgument>
@@ -224,7 +310,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <If sap:VirtualizedContainerService.HintSize="451.2,336.8" sap2010:WorkflowViewState.IdRef="If_4">
+    <If DisplayName="Check Standard Hardware Policy" sap:VirtualizedContainerService.HintSize="451.2,336.8" sap2010:WorkflowViewState.IdRef="If_4">
       <If.Condition>
         <InArgument x:TypeArguments="x:Boolean">
           <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">!string.Equals((in_HardwareRequest ?? "").Trim(), "Standard", System.StringComparison.OrdinalIgnoreCase)</CSharpValue>
@@ -237,7 +323,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_4">
+          <Throw DisplayName="Throw Non-Standard Hardware BRE" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_4">
             <InArgument x:TypeArguments="s:Exception">
               <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">new UiPath.Core.BusinessRuleException($"Non-standard hardware requested ('{in_HardwareRequest}'). Requires manual IT and Finance approval.")</CSharpValue>
             </InArgument>
@@ -255,10 +341,10 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+    <ui:LogMessage DisplayName="Log Employee Data Validated" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
       <ui:LogMessage.Message>
         <InArgument x:TypeArguments="x:Object">
-          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">$"Employee data validated successfully for '{in_FullName}' ({in_Department}, {in_SalaryEUR} EUR)."</CSharpValue>
+          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_20">$"Employee data validated successfully for '{in_FullName.Trim()}' (Department: {in_Department.Trim()})."</CSharpValue>
         </InArgument>
       </ui:LogMessage.Message>
     </ui:LogMessage>

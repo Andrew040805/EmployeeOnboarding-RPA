@@ -1,14 +1,12 @@
-﻿{
+{
   "Settings": {
     "logF_BusinessProcessName": "EmployeeOnboarding_Performer",
     "OrchestratorQueueName": "EmployeeOnboarding_NewHires",
     "OrchestratorQueueFolder": "RPA_EmployeeOnboarding",
-    "GeminiApiKeyAsset": "EmployeeOnboarding_GeminiApiKey",
-    "TrelloCredsAsset": "EmployeeOnboarding_TrelloCreds",
-    "ClockifyCredsAsset": "EmployeeOnboarding_ClockifyCreds",
     "SmtpCredentialAsset": "Gmail_SMTP_Credentials",
     "SmtpServer": "smtp.gmail.com",
     "SmtpPort": "587",
+    "CompanyDomain": "techcorp.ro",
     "HrNotificationEmail": "employee.onboarding.team@gmail.com",
     "TestRecipientOverride": "employee.onboarding.team@gmail.com",
     "TrelloBoardUrl": "https://trello.com/b/zpqk24yb/it-onboarding",
@@ -16,8 +14,7 @@
     "TemplatesFolderPath": "..\\Templates",
     "MasterHrExcelPath": "..\\Templates\\Master_HR_Registry.xlsx",
     "OutputRootFolder": "Data\\Output\\Employees",
-    "ReportsOutputFolder": "Data\\Output\\Reports",
-    "GeminiModel": "gemini-3.5-flash-lite"
+    "ReportsOutputFolder": "Data\\Output\\Reports"
   },
   "Constants": {
     "MaxRetryNumber": 0,

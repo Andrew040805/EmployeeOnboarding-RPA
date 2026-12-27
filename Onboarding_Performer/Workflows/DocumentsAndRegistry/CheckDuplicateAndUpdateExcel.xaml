@@ -5,14 +5,38 @@
     <x:Property Name="in_ManagerName" Type="InArgument(x:String)" />
     <x:Property Name="in_SalaryEUR" Type="InArgument(x:Int32)" />
     <x:Property Name="in_ProbationEndDate" Type="InArgument(x:String)" />
-    <x:Property Name="in_StartDate" Type="InArgument(x:String)" />
+    <x:Property Name="in_StartDate" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
     <x:Property Name="in_Role" Type="InArgument(x:String)" />
-    <x:Property Name="in_Department" Type="InArgument(x:String)" />
+    <x:Property Name="in_Department" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
     <x:Property Name="in_Phone" Type="InArgument(x:String)" />
-    <x:Property Name="in_CorporateEmail" Type="InArgument(x:String)" />
-    <x:Property Name="in_PersonalEmail" Type="InArgument(x:String)" />
-    <x:Property Name="in_FullName" Type="InArgument(x:String)" />
-    <x:Property Name="in_MasterHrExcelPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_CorporateEmail" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_PersonalEmail" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_FullName" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_MasterHrExcelPath" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
   </x:Members>
   <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
@@ -52,6 +76,7 @@
       <x:String>UiPath.Excel.Activities</x:String>
       <x:String>System.Numerics</x:String>
       <x:String>UiPath.Platform</x:String>
+      <x:String>System.Globalization</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -116,9 +141,11 @@
       <AssemblyReference>UiPath.Word.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="CheckDuplicateAndUpdateExcel" sap:VirtualizedContainerService.HintSize="522,1838.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Checks Master HR Registry for duplicate PersonalEmail (throws BRE), generates next sequential EMP-XXX ID from max existing ID, and persists the new employee record with retry protection." DisplayName="CheckDuplicateAndUpdateExcel" sap:VirtualizedContainerService.HintSize="574.8000000000001,2816" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="isDuplicate" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtRegistry" />
@@ -127,9 +154,10 @@
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign DisplayName="Resolve Master HR Excel Path" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">
           <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">resolvedExcelPath</CSharpReference>
@@ -137,28 +165,74 @@
       </Assign.To>
       <Assign.Value>
         <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">System.IO.Path.GetFullPath(in_MasterHrExcelPath)</CSharpValue>
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_18">string.IsNullOrWhiteSpace(in_MasterHrExcelPath) ? "" : System.IO.Path.GetFullPath(in_MasterHrExcelPath)</CSharpValue>
         </InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ReadRange AddHeaders="True" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="451.2,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Employees">
-      <ui:ReadRange.DataTable>
-        <OutArgument x:TypeArguments="sd:DataTable">
-          <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">dtRegistry</CSharpReference>
-        </OutArgument>
-      </ui:ReadRange.DataTable>
-      <ui:ReadRange.Range>
-        <InArgument x:TypeArguments="x:String">
-          <Literal x:TypeArguments="x:String" Value="" />
+    <If DisplayName="Check Master HR Registry Exists" sap:VirtualizedContainerService.HintSize="451.2,401.6" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">string.IsNullOrWhiteSpace(in_MasterHrExcelPath) || !System.IO.File.Exists(resolvedExcelPath)</CSharpValue>
         </InArgument>
-      </ui:ReadRange.Range>
-      <ui:ReadRange.WorkbookPathResource>
-        <InArgument x:TypeArguments="upr:IResource">
-          <CSharpValue x:TypeArguments="upr:IResource" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">UiPath.Platform.ResourceHandling.LocalResource.FromPath(resolvedExcelPath)</CSharpValue>
-        </InArgument>
-      </ui:ReadRange.WorkbookPathResource>
-    </ui:ReadRange>
-    <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw DisplayName="Throw Missing Registry File Exception" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_15">new System.IO.FileNotFoundException($"Master HR Registry file not found at '{resolvedExcelPath}'.")</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Read Master HR Registry" sap:VirtualizedContainerService.HintSize="451.2,484" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="00:00:02">
+      <ui:RetryScope.ActivityBody>
+        <ActivityAction>
+          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="449.6,277.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:ReadRange AddHeaders="True" DisplayName="Read Employees Sheet" sap:VirtualizedContainerService.HintSize="416,217.6" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Employees">
+              <ui:ReadRange.DataTable>
+                <OutArgument x:TypeArguments="sd:DataTable">
+                  <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">dtRegistry</CSharpReference>
+                </OutArgument>
+              </ui:ReadRange.DataTable>
+              <ui:ReadRange.Range>
+                <InArgument x:TypeArguments="x:String">
+                  <Literal x:TypeArguments="x:String" Value="" />
+                </InArgument>
+              </ui:ReadRange.Range>
+              <ui:ReadRange.WorkbookPathResource>
+                <InArgument x:TypeArguments="upr:IResource">
+                  <CSharpValue x:TypeArguments="upr:IResource" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">UiPath.Platform.ResourceHandling.LocalResource.FromPath(resolvedExcelPath)</CSharpValue>
+                </InArgument>
+              </ui:ReadRange.WorkbookPathResource>
+            </ui:ReadRange>
+          </Sequence>
+        </ActivityAction>
+      </ui:RetryScope.ActivityBody>
+      <ui:RetryScope.Condition>
+        <ActivityFunc x:TypeArguments="x:Boolean" />
+      </ui:RetryScope.Condition>
+    </ui:RetryScope>
+    <Assign DisplayName="Check Duplicate Personal Email" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Boolean">
           <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">isDuplicate</CSharpReference>
@@ -170,7 +244,7 @@
         </InArgument>
       </Assign.Value>
     </Assign>
-    <If sap:VirtualizedContainerService.HintSize="451.2,401.6" sap2010:WorkflowViewState.IdRef="If_1">
+    <If DisplayName="If Duplicate Employee Detected" sap:VirtualizedContainerService.HintSize="451.2,401.6" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Condition>
         <InArgument x:TypeArguments="x:Boolean">
           <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">isDuplicate</CSharpValue>
@@ -183,7 +257,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
+          <Throw DisplayName="Throw Duplicate Employee BRE" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
             <InArgument x:TypeArguments="s:Exception">
               <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">new UiPath.Core.BusinessRuleException($"Duplicate employee detected: personal email '{in_PersonalEmail}' already exists in Master HR Registry.")</CSharpValue>
             </InArgument>
@@ -200,7 +274,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+    <Assign DisplayName="Generate Next Sequential EmployeeId" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">
           <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">out_EmployeeId</CSharpReference>
@@ -208,14 +282,14 @@
       </Assign.To>
       <Assign.Value>
         <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">$"EMP-{(dtRegistry.Rows.Count + 1):D3}"</CSharpValue>
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16">$"EMP-{(System.Linq.Enumerable.Cast&lt;System.Data.DataRow&gt;(dtRegistry.Rows).Select(r =&gt; (System.Convert.ToString(r["EmployeeId"]) ?? "").Trim()).Where(s =&gt; s.StartsWith("EMP-", System.StringComparison.OrdinalIgnoreCase) &amp;&amp; s.Length &gt; 4 &amp;&amp; s.Substring(4).All(c =&gt; char.IsDigit(c))).Select(s =&gt; System.Int32.Parse(s.Substring(4))).DefaultIfEmpty(0).Max() + 1):D3}"</CSharpValue>
         </InArgument>
       </Assign.Value>
     </Assign>
-    <ui:AddDataRow DataRow="{x:Null}" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="451.2,220" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+    <ui:AddDataRow DataRow="{x:Null}" DisplayName="Append Employee Row To Registry" sap:VirtualizedContainerService.HintSize="451.2,220" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
       <ui:AddDataRow.ArrayRow>
         <InArgument x:TypeArguments="s:Object[]">
-          <CSharpValue x:TypeArguments="s:Object[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">new object[] { out_EmployeeId, in_FullName, in_PersonalEmail, in_CorporateEmail, in_Phone, in_Department, in_Role, in_StartDate, in_ProbationEndDate, in_SalaryEUR, in_ManagerName, in_AssignedHardwareKit, "Active", System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") }</CSharpValue>
+          <CSharpValue x:TypeArguments="s:Object[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">new object[] { out_EmployeeId, in_FullName, in_PersonalEmail, in_CorporateEmail, in_Phone, in_Department, in_Role, in_StartDate, in_ProbationEndDate, in_SalaryEUR, in_ManagerName, in_AssignedHardwareKit, "Active", System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture) }</CSharpValue>
         </InArgument>
       </ui:AddDataRow.ArrayRow>
       <ui:AddDataRow.DataTable>
@@ -224,19 +298,35 @@
         </InOutArgument>
       </ui:AddDataRow.DataTable>
     </ui:AddDataRow>
-    <ui:WriteRange DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="451.2,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Employees" StartingCell="A1">
-      <ui:WriteRange.DataTable>
-        <InArgument x:TypeArguments="sd:DataTable">
-          <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">dtRegistry</CSharpValue>
-        </InArgument>
-      </ui:WriteRange.DataTable>
-      <ui:WriteRange.WorkbookPathResource>
-        <InArgument x:TypeArguments="upr:IResource">
-          <CSharpValue x:TypeArguments="upr:IResource" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">UiPath.Platform.ResourceHandling.LocalResource.FromPath(resolvedExcelPath)</CSharpValue>
-        </InArgument>
-      </ui:WriteRange.WorkbookPathResource>
-    </ui:WriteRange>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+    <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Write Master HR Registry" sap:VirtualizedContainerService.HintSize="451.2,536" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="3" RetryInterval="00:00:02">
+      <ui:RetryScope.ActivityBody>
+        <ActivityAction>
+          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="449.6,329.6" sap2010:WorkflowViewState.IdRef="Sequence_7">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:WriteRange DisplayName="Write Updated Employees Sheet" sap:VirtualizedContainerService.HintSize="416,269.6" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Employees" StartingCell="A1">
+              <ui:WriteRange.DataTable>
+                <InArgument x:TypeArguments="sd:DataTable">
+                  <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">dtRegistry</CSharpValue>
+                </InArgument>
+              </ui:WriteRange.DataTable>
+              <ui:WriteRange.WorkbookPathResource>
+                <InArgument x:TypeArguments="upr:IResource">
+                  <CSharpValue x:TypeArguments="upr:IResource" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">UiPath.Platform.ResourceHandling.LocalResource.FromPath(resolvedExcelPath)</CSharpValue>
+                </InArgument>
+              </ui:WriteRange.WorkbookPathResource>
+            </ui:WriteRange>
+          </Sequence>
+        </ActivityAction>
+      </ui:RetryScope.ActivityBody>
+      <ui:RetryScope.Condition>
+        <ActivityFunc x:TypeArguments="x:Boolean" />
+      </ui:RetryScope.Condition>
+    </ui:RetryScope>
+    <ui:LogMessage DisplayName="Log Employee Registered" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
       <ui:LogMessage.Message>
         <InArgument x:TypeArguments="x:Object">
           <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">$"Registered '{in_FullName}' in Master HR Registry with ID '{out_EmployeeId}'."</CSharpValue>

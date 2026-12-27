@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-16"?>
-<ObjectRepositoryTargetData ContentHash="E4Yn8L5h-kGMm2xyrXAFQA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ObjectRepositoryTargetData ContentHash="ViXPeWbgcUecdZnD1qy3Wg" Reference="YldK5txjGEKrUEdlNk-Psg/VF2lR7wc_02w7VA8KW2SNA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ObjectRepositoryTargetData.Data>
-    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="trello.com/c/ybrUiyjM/1-test-card" DesignTimeRectangle="364, 533, 655, 77" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='sGBppLgBSjJlp4' parentid='overlay-contents' tag='BUTTON' /&gt;" Guid="ff82ab32-9ef7-4ad6-96b5-70b6face53d2" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Test Card on IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
-      <imageRef attrName="InformativeScreenshot" originalValue="158410fe8c6aa725295c3395499e5fb0.jpg" xmlns="">0FoHPYRBnp0-RMdSApIwgaw</imageRef>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="trello.com/c/O1m6OwdP/15-test" DesignTimeRectangle="364, 535, 655, 77" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='overlay-contents' tag='BUTTON' data-testid='description-button' /&gt;" Guid="296cae60-2ce4-4890-9f5f-b29b34fd22f3" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Test on IT Onboarding | Trello' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="None">
+      <imageRef attrName="InformativeScreenshot" originalValue="7b6d24b8352651dc65c8d7528c4f4682.jpg" xmlns="">037dYdSOUkkeWwFf1YDbOrg</imageRef>
     </TargetAnchorable>
     <x:String x:Key="ActivityType">Click</x:String>
   </ObjectRepositoryTargetData.Data>

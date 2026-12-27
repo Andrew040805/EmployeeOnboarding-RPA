@@ -1,9 +1,21 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Clockify_AddTeamMember" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Clockify_AddTeamMember" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_Department" Type="InArgument(x:String)" />
-    <x:Property Name="in_CorporateEmail" Type="InArgument(x:String)" />
-    <x:Property Name="in_FullName" Type="InArgument(x:String)" />
-    <x:Property Name="in_ClockifyTeamUrl" Type="InArgument(x:String)" />
+    <x:Property Name="in_CorporateEmail" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_FullName" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_ClockifyTeamUrl" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
   </x:Members>
   <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
@@ -105,15 +117,48 @@
       <AssemblyReference>WindowsBase</AssemblyReference>
       <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
       <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Clockify_AddTeamMember" sap:VirtualizedContainerService.HintSize="574.8000000000001,1076" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Opens Clockify Team page in Edge, invites the new employee via corporate email, waits for submission, and closes the browser window cleanly." DisplayName="Clockify_AddTeamMember" sap:VirtualizedContainerService.HintSize="574.8000000000001,1522.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <uix:NApplicationCard AttachMode="SingleWindow" DisplayName="Edge Team • Clockify" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="451.2,887.2" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="18fc0f87-b5a1-4950-b233-508469345071" Version="V2">
+    <If DisplayName="Validate Clockify Inputs" sap:VirtualizedContainerService.HintSize="451.2,401.6" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">string.IsNullOrWhiteSpace(in_ClockifyTeamUrl) || string.IsNullOrWhiteSpace(in_CorporateEmail)</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">new System.ArgumentException("ClockifyTeamUrl and CorporateEmail are required.")</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <uix:NApplicationCard AttachMode="SingleWindow" DisplayName="Edge Team • Clockify" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="451.2,887.2" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="18fc0f87-b5a1-4950-b233-508469345071" Version="V2" WindowResize="Maximize">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
@@ -125,31 +170,19 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click 'Add Full member'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="18fc0f87-b5a1-4950-b233-508469345071" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DelayBefore="1.5" DisplayName="Click 'Add Full member'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="18fc0f87-b5a1-4950-b233-508469345071" Version="V5">
               <uix:NClick.Target>
-                <uix:TargetAnchorable BrowserURL="app.clockify.me/teams" ContentHash="5L3BHsvBE0yQSflcMNK8aQ" DesignTimeRectangle="1644, 442, 210, 50" ElementType="Button" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='submit' class='cl-cursor-disabled cl-d-none-print ui-button ui-button--cta ui-button--regular' aaname=' Add  Full member ' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='ADD FULL MEMBER' /&gt;" Guid="bb191d65-5a79-4acc-ae1c-886e9ee92233" InformativeScreenshot="9ae46c7b06f04efc3b3b0c60b8c3cb2d.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/oG9olYOX_k2rs0bA0yOEVw" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
-                  <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                      <uix:Target DesignTimeRectangle="1658, 454, 182, 26" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='ui_button_text_7' tag='SPAN' type='' class='ui-button__text' aaname=' Add  Full member ' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='ADD FULL MEMBER' /&gt;" Guid="4d7fe555-c01a-4d8e-ad81-b0237a88de76" SearchSteps="FuzzySelector" />
-                    </scg:List>
-                  </uix:TargetAnchorable.Anchors>
-                </uix:TargetAnchorable>
+                <uix:TargetAnchorable BrowserURL="app.clockify.me/teams" ContentHash="Zaqbnuvu_kW3kzYyDj2Tbg" DesignTimeRectangle="1644, 530, 210, 49" ElementType="Button" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='submit' aaname=' Add  Full member ' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='ADD FULL MEMBER' /&gt;" Guid="1ea2597f-8ea7-4fb7-b1c2-79658d9230f0" InformativeScreenshot="adc1fe76fe81bc272ad16688c3ac1fc8.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/oG9olYOX_k2rs0bA0yOEVw" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="None" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Separate multiple email…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="HardwareEvents" ScopeIdentifier="18fc0f87-b5a1-4950-b233-508469345071" Version="V5">
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DelayAfter="0.5" DelayBefore="0.5" DisplayName="Type Into 'Separate multiple email…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="HardwareEvents" ScopeIdentifier="18fc0f87-b5a1-4950-b233-508469345071" Version="V5">
               <uix:NTypeInto.EmptyFieldMode>
                 <InArgument x:TypeArguments="uix:NEmptyFieldMode">
                   <CSharpValue x:TypeArguments="uix:NEmptyFieldMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">UiPath.UIAutomationNext.Enums.NEmptyFieldMode.None</CSharpValue>
                 </InArgument>
               </uix:NTypeInto.EmptyFieldMode>
               <uix:NTypeInto.Target>
-                <uix:TargetAnchorable BrowserURL="app.clockify.me/teams" ContentHash="nR3-0nZlOk-GuJvqUnB6Rg" DesignTimeRectangle="497, 611, 933, 50" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='zm-search-box' tag='INPUT' type='text' class='cl-form-control cl-border-0 cl-w-100 cl-no-outline cl-padding-left-sm' placeholder='Enter one or more email addresses' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="25327f1a-8278-4386-b340-ba9dda7c2cdd" InformativeScreenshot="2b3a8ebb74f07b33b3017eb74de8c4c7.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/VIJ1twoCpUGvYuS2-CYbog" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
-                  <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                      <uix:Target DesignTimeRectangle="489, 571, 960, 26" ElementType="Text" FuzzySelectorArgument="&lt;webctrl class='cl-text-gray-9' tag='SPAN' type='' aaname='Separate multiple emails with commas, spaces, or semicolons.' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Separate multiple emails with commas, spaces, or semicolons.' /&gt;" Guid="a49ca0f2-c4b5-45ad-82e9-9ea035cbf141" SearchSteps="FuzzySelector" />
-                    </scg:List>
-                  </uix:TargetAnchorable.Anchors>
-                </uix:TargetAnchorable>
+                <uix:TargetAnchorable BrowserURL="app.clockify.me/teams" ContentHash="yKWk9dKsMkmO1uM7Q9yxEw" DesignTimeRectangle="497, 609, 933, 50" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='zm-search-box' tag='INPUT' type='text' class='cl-form-control cl-border-0 cl-w-100 cl-no-outline cl-padding-left-sm' placeholder='Enter one or more email addresses' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="25327f1a-8278-4386-b340-ba9dda7c2cdd" InformativeScreenshot="e8b789b41afe8e49bae807aa6f7063c6.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/VIJ1twoCpUGvYuS2-CYbog" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NTypeInto.Target>
               <uix:NTypeInto.Text>
                 <InArgument x:TypeArguments="x:String">
@@ -157,7 +190,7 @@
                 </InArgument>
               </uix:NTypeInto.Text>
             </uix:NTypeInto>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1.5" DisplayName="Click 'SEND INVITE'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,184.8" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="18fc0f87-b5a1-4950-b233-508469345071" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="2.5" DelayBefore="0.5" DisplayName="Click 'SEND INVITE'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,184.8" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="18fc0f87-b5a1-4950-b233-508469345071" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="app.clockify.me/teams" ContentHash="C_z3H23XpUChTCYDIO4DlQ" DesignTimeRectangle="1312, 764, 130, 49" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname=' SEND INVITE ' tag='BUTTON' type='button' /&gt;" Guid="d9920a0c-d862-48e4-8a0c-67da1cce4b21" InformativeScreenshot="277ace593b921887705be86c8484cca0.jpg" Reference="YldK5txjGEKrUEdlNk-Psg/kAXATtluak697e0r5TiF8A" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Team • Clockify' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NClick.Target>
@@ -167,7 +200,7 @@
       </uix:NApplicationCard.Body>
       <uix:NApplicationCard.CloseMode>
         <InArgument x:TypeArguments="uix:NAppCloseMode">
-          <CSharpValue x:TypeArguments="uix:NAppCloseMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">UiPath.UIAutomationNext.Enums.NAppCloseMode.Never</CSharpValue>
+          <CSharpValue x:TypeArguments="uix:NAppCloseMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">UiPath.UIAutomationNext.Enums.NAppCloseMode.Always</CSharpValue>
         </InArgument>
       </uix:NApplicationCard.CloseMode>
       <uix:NApplicationCard.OCREngine>
@@ -198,7 +231,7 @@
         </uix:TargetApp>
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+    <ui:LogMessage DisplayName="Log Clockify Invite Sent" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
       <ui:LogMessage.Message>
         <InArgument x:TypeArguments="x:Object">
           <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">$"Invited '{in_FullName}' ({in_CorporateEmail}, {in_Department}) to Clockify workspace."</CSharpValue>

@@ -7,12 +7,36 @@
     <x:Property Name="in_StartDate" Type="InArgument(x:String)" />
     <x:Property Name="in_Role" Type="InArgument(x:String)" />
     <x:Property Name="in_Department" Type="InArgument(x:String)" />
-    <x:Property Name="in_FullName" Type="InArgument(x:String)" />
-    <x:Property Name="in_EmployeeId" Type="InArgument(x:String)" />
-    <x:Property Name="in_HrNotificationEmail" Type="InArgument(x:String)" />
-    <x:Property Name="in_SmtpCredentialAsset" Type="InArgument(x:String)" />
-    <x:Property Name="in_SmtpPort" Type="InArgument(x:Int32)" />
-    <x:Property Name="in_SmtpServer" Type="InArgument(x:String)" />
+    <x:Property Name="in_FullName" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_EmployeeId" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_HrNotificationEmail" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_SmtpCredentialAsset" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_SmtpPort" Type="InArgument(x:Int32)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_SmtpServer" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
   </x:Members>
   <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
@@ -112,7 +136,7 @@
       <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SendOnboardingSummaryToHR" sap:VirtualizedContainerService.HintSize="574.8000000000001,916.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Retrieves SMTP credentials from Orchestrator and sends an HTML onboarding completion summary to HR with retry protection." DisplayName="SendOnboardingSummaryToHR" sap:VirtualizedContainerService.HintSize="574.8000000000001,1219.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="emailBody" />
       <Variable x:TypeArguments="ss:SecureString" Name="smtpPassword" />
@@ -121,9 +145,10 @@
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:GetRobotCredential TimeoutMS="{x:Null}" CacheStrategy="None" DisplayName="Get Credential" sap:VirtualizedContainerService.HintSize="449.6,175.2" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1">
+    <ui:GetRobotCredential TimeoutMS="{x:Null}" CacheStrategy="Execution" DisplayName="Get SMTP Credentials" sap:VirtualizedContainerService.HintSize="451.2,175.2" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1">
       <ui:GetRobotCredential.AssetName>
         <InArgument x:TypeArguments="x:String">
           <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_SmtpCredentialAsset</CSharpValue>
@@ -145,7 +170,7 @@
         </OutArgument>
       </ui:GetRobotCredential.Username>
     </ui:GetRobotCredential>
-    <Assign sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign DisplayName="Build HR Summary Email Body" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">
           <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">emailBody</CSharpReference>
@@ -153,88 +178,99 @@
       </Assign.To>
       <Assign.Value>
         <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2" xml:space="preserve">$"&lt;h3&gt;Onboarding Completed: {in_FullName} ({in_EmployeeId})&lt;/h3&gt;" +
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14" xml:space="preserve">$"&lt;h3&gt;Onboarding Completed: {System.Security.SecurityElement.Escape(in_FullName ?? "")} ({System.Security.SecurityElement.Escape(in_EmployeeId ?? "")})&lt;/h3&gt;" +
 $"&lt;p&gt;All automated onboarding steps have finished successfully:&lt;/p&gt;" +
 $"&lt;ul&gt;" +
-$"&lt;li&gt;&lt;b&gt;Department / Role:&lt;/b&gt; {in_Department} - {in_Role}&lt;/li&gt;" +
-$"&lt;li&gt;&lt;b&gt;Start Date:&lt;/b&gt; {in_StartDate}&lt;/li&gt;" +
-$"&lt;li&gt;&lt;b&gt;Corporate Email:&lt;/b&gt; {in_CorporateEmail}&lt;/li&gt;" +
-$"&lt;li&gt;&lt;b&gt;Manager:&lt;/b&gt; {in_ManagerName}&lt;/li&gt;" +
+$"&lt;li&gt;&lt;b&gt;Department / Role:&lt;/b&gt; {System.Security.SecurityElement.Escape(in_Department ?? "")} - {System.Security.SecurityElement.Escape(in_Role ?? "")}&lt;/li&gt;" +
+$"&lt;li&gt;&lt;b&gt;Start Date:&lt;/b&gt; {System.Security.SecurityElement.Escape(in_StartDate ?? "")}&lt;/li&gt;" +
+$"&lt;li&gt;&lt;b&gt;Corporate Email:&lt;/b&gt; {System.Security.SecurityElement.Escape(in_CorporateEmail ?? "")}&lt;/li&gt;" +
+$"&lt;li&gt;&lt;b&gt;Manager:&lt;/b&gt; {System.Security.SecurityElement.Escape(in_ManagerName ?? "")}&lt;/li&gt;" +
 $"&lt;li&gt;&lt;b&gt;Master HR Registry:&lt;/b&gt; Updated (Active)&lt;/li&gt;" +
 $"&lt;li&gt;&lt;b&gt;Documents:&lt;/b&gt; Contract, NDA &amp;amp; Welcome Pack generated (DOCX + PDF)&lt;/li&gt;" +
-$"&lt;li&gt;&lt;b&gt;Trello IT Card:&lt;/b&gt; {in_TrelloCardTitle}&lt;/li&gt;" +
-$"&lt;li&gt;&lt;b&gt;Clockify:&lt;/b&gt; Team invite sent to {in_CorporateEmail}&lt;/li&gt;" +
+$"&lt;li&gt;&lt;b&gt;Trello IT Card:&lt;/b&gt; {System.Security.SecurityElement.Escape(in_TrelloCardTitle ?? "")}&lt;/li&gt;" +
+$"&lt;li&gt;&lt;b&gt;Clockify:&lt;/b&gt; Team invite sent to {System.Security.SecurityElement.Escape(in_CorporateEmail ?? "")}&lt;/li&gt;" +
 $"&lt;/ul&gt;"</CSharpValue>
         </InArgument>
       </Assign.Value>
     </Assign>
-    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Send SMTP Email" EnableSSL="True" sap:VirtualizedContainerService.HintSize="449.6,378.4" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="True" SecureConnection="StartTls" UseISConnection="False" UseRichTextEditor="True">
-      <ui:SendMail.AttachmentsBackup>
-        <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
-          <usau:BackupSlot.BackupValues>
-            <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
-          </usau:BackupSlot.BackupValues>
-        </usau:BackupSlot>
-      </ui:SendMail.AttachmentsBackup>
-      <ui:SendMail.Body>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">emailBody</CSharpValue>
-        </InArgument>
-      </ui:SendMail.Body>
-      <ui:SendMail.ConnectionDetailsBackupSlot>
-        <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
-          <usau:BackupSlot.BackupValues>
-            <scg:List x:TypeArguments="x:Object" x:Key="IntegrationService" Capacity="1">
-              <x:Null />
-            </scg:List>
-          </usau:BackupSlot.BackupValues>
-        </usau:BackupSlot>
-      </ui:SendMail.ConnectionDetailsBackupSlot>
-      <ui:SendMail.Email>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">smtpUsername</CSharpValue>
-        </InArgument>
-      </ui:SendMail.Email>
-      <ui:SendMail.Files>
-        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
-      </ui:SendMail.Files>
-      <ui:SendMail.From>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">smtpUsername</CSharpValue>
-        </InArgument>
-      </ui:SendMail.From>
-      <ui:SendMail.Password>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">new System.Net.NetworkCredential(string.Empty, smtpPassword).Password</CSharpValue>
-        </InArgument>
-      </ui:SendMail.Password>
-      <ui:SendMail.Port>
-        <InArgument x:TypeArguments="x:Int32">
-          <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">in_SmtpPort</CSharpValue>
-        </InArgument>
-      </ui:SendMail.Port>
-      <ui:SendMail.SecurePassword>
-        <InArgument x:TypeArguments="ss:SecureString">
-          <CSharpValue x:TypeArguments="ss:SecureString" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">smtpPassword</CSharpValue>
-        </InArgument>
-      </ui:SendMail.SecurePassword>
-      <ui:SendMail.Server>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">in_SmtpServer</CSharpValue>
-        </InArgument>
-      </ui:SendMail.Server>
-      <ui:SendMail.Subject>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">$"[Onboarding Completed] {in_EmployeeId} - {in_FullName} ({in_Department})"</CSharpValue>
-        </InArgument>
-      </ui:SendMail.Subject>
-      <ui:SendMail.To>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">in_HrNotificationEmail</CSharpValue>
-        </InArgument>
-      </ui:SendMail.To>
-    </ui:SendMail>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+    <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Send HR Summary Email" sap:VirtualizedContainerService.HintSize="451.2,636" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="00:00:03">
+      <ui:RetryScope.ActivityBody>
+        <ActivityAction>
+          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="449.6,429.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Send HR Summary Email" EnableSSL="True" sap:VirtualizedContainerService.HintSize="416,369.6" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="True" SecureConnection="StartTls" UseISConnection="False" UseRichTextEditor="True">
+              <ui:SendMail.AttachmentsBackup>
+                <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                  <usau:BackupSlot.BackupValues>
+                    <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                  </usau:BackupSlot.BackupValues>
+                </usau:BackupSlot>
+              </ui:SendMail.AttachmentsBackup>
+              <ui:SendMail.Body>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">emailBody</CSharpValue>
+                </InArgument>
+              </ui:SendMail.Body>
+              <ui:SendMail.ConnectionDetailsBackupSlot>
+                <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                  <usau:BackupSlot.BackupValues>
+                    <scg:List x:TypeArguments="x:Object" x:Key="IntegrationService" Capacity="1">
+                      <x:Null />
+                    </scg:List>
+                  </usau:BackupSlot.BackupValues>
+                </usau:BackupSlot>
+              </ui:SendMail.ConnectionDetailsBackupSlot>
+              <ui:SendMail.Email>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">smtpUsername</CSharpValue>
+                </InArgument>
+              </ui:SendMail.Email>
+              <ui:SendMail.Files>
+                <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+              </ui:SendMail.Files>
+              <ui:SendMail.From>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">smtpUsername</CSharpValue>
+                </InArgument>
+              </ui:SendMail.From>
+              <ui:SendMail.Port>
+                <InArgument x:TypeArguments="x:Int32">
+                  <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">in_SmtpPort</CSharpValue>
+                </InArgument>
+              </ui:SendMail.Port>
+              <ui:SendMail.SecurePassword>
+                <InArgument x:TypeArguments="ss:SecureString">
+                  <CSharpValue x:TypeArguments="ss:SecureString" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">smtpPassword</CSharpValue>
+                </InArgument>
+              </ui:SendMail.SecurePassword>
+              <ui:SendMail.Server>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">in_SmtpServer</CSharpValue>
+                </InArgument>
+              </ui:SendMail.Server>
+              <ui:SendMail.Subject>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">$"[Onboarding Completed] {in_EmployeeId} - {in_FullName} ({in_Department})"</CSharpValue>
+                </InArgument>
+              </ui:SendMail.Subject>
+              <ui:SendMail.To>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">in_HrNotificationEmail</CSharpValue>
+                </InArgument>
+              </ui:SendMail.To>
+            </ui:SendMail>
+          </Sequence>
+        </ActivityAction>
+      </ui:RetryScope.ActivityBody>
+      <ui:RetryScope.Condition>
+        <ActivityFunc x:TypeArguments="x:Boolean" />
+      </ui:RetryScope.Condition>
+    </ui:RetryScope>
+    <ui:LogMessage DisplayName="Log HR Summary Email Sent" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
       <ui:LogMessage.Message>
         <InArgument x:TypeArguments="x:Object">
           <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">$"HR onboarding summary email sent to '{in_HrNotificationEmail}' for '{in_EmployeeId}'."</CSharpValue>
